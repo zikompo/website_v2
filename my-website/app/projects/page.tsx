@@ -1,98 +1,102 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
 import { ProjectTile } from "@/app/components/ProjectTile";
-import { ProjectDetailModal } from "@/app/components/ProjectDetailModal";
 import {
+  LinkIconFor,
+  ProjectDetailModal,
+} from "@/app/components/ProjectDetailModal";
+import {
+  featuredProjects,
   projects,
-  type ProjectCategory,
   type ProjectItem,
 } from "@/app/projects/data";
-import { cn } from "@/lib/utils";
+import { playUiTick } from "@/lib/sound";
 
-type FilterValue = "all" | ProjectCategory | "winners";
-
-const FILTERS: { value: FilterValue; label: string }[] = [
-  { value: "all", label: "all" },
-  { value: "web", label: "web" },
-  { value: "ai-ml", label: "ai / ml" },
-  { value: "systems", label: "systems" },
-  { value: "hardware", label: "hardware" },
-  { value: "winners", label: "winners" },
-];
+const otherProjects = projects.filter((p) => !p.featured);
 
 export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "all") return projects;
-    if (activeFilter === "winners") {
-      return projects.filter((p) => p.isHackathonWinner);
-    }
-    return projects.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
-
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <header className="space-y-2">
-        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
+        <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
           Projects
         </h1>
-        <p className="text-[15.5px] text-muted-foreground leading-relaxed max-w-xl">
-          Tools, experiments, and hackathon builds. Click any tile to inspect
-          details, stack, and links.
+        <p className="text-[16.5px] text-muted-foreground leading-relaxed max-w-xl">
+          Tools, experiments, and hackathon builds. Play directly with the top
+          tiles or click any project for details.
         </p>
       </header>
 
-      {/* Filter bar */}
-      <div
-        role="tablist"
-        aria-label="Filter projects by category"
-        className="flex flex-wrap items-center gap-1.5"
-      >
-        {FILTERS.map((filter) => {
-          const active = activeFilter === filter.value;
-          return (
-            <button
-              key={filter.value}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setActiveFilter(filter.value)}
-              className={cn(
-                "rounded-md px-3 py-1 font-mono text-[13px] transition-colors cursor-pointer",
-                active
-                  ? "bg-foreground text-background"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted",
-              )}
-            >
-              {filter.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* Featured 2x2 Visual Showcase */}
+      <section className="space-y-5">
+        <h2 className="text-[14.5px] font-medium text-muted-foreground">
+          featured projects
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+          {featuredProjects.map((project, idx) => (
+            <ProjectTile
+              key={project.id}
+              project={project}
+              onSelect={setSelectedProject}
+              priority={idx < 4}
+            />
+          ))}
+        </div>
+      </section>
 
-      {/* Visual 2-column grid */}
-      <motion.div
-        key={activeFilter}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8"
-      >
-        {filteredProjects.map((project, idx) => (
-          <ProjectTile
-            key={project.id}
-            project={project}
-            onSelect={setSelectedProject}
-            priority={idx < 4}
-          />
-        ))}
-      </motion.div>
+      {/* Remaining Projects — Single-Row Name + Links */}
+      <section className="space-y-4 pt-2 border-t border-border/70">
+        <h2 className="text-[14.5px] font-medium text-muted-foreground">
+          more projects
+        </h2>
+        <ul className="divide-y divide-border/80">
+          {otherProjects.map((project) => (
+            <li
+              key={project.id}
+              className="py-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  playUiTick("click");
+                  setSelectedProject(project);
+                }}
+                className="inline-flex items-baseline gap-2.5 text-left cursor-pointer group focus:outline-none"
+              >
+                <span className="text-[16.5px] font-medium text-foreground group-hover:underline underline-offset-4 decoration-border">
+                  {project.title}
+                </span>
+                {project.isHackathonWinner && (
+                  <span className="text-[12.5px] font-medium text-muted-foreground bg-muted border border-border rounded px-2 py-0.5">
+                    winner
+                  </span>
+                )}
+              </button>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {project.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => playUiTick("soft")}
+                    className="inline-flex items-center gap-1.5 text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <LinkIconFor kind={link.kind} />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <ProjectDetailModal
         project={selectedProject}

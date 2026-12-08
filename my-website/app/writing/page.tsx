@@ -23,20 +23,20 @@ const ArticleRow = ({ article }: { article: ArticleMetadata }) => {
         className="group block rounded-md px-2.5 py-2 -mx-2.5 -my-2 hover:bg-muted/60 transition-colors"
       >
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
-          <h2 className="text-[17px] font-medium text-foreground group-hover:text-foreground/80 transition-colors">
+          <h2 className="text-[18px] font-medium text-foreground group-hover:text-foreground/80 transition-colors">
             {article.title}
           </h2>
           <span
             className={
               isLiving
-                ? "font-mono text-xs text-foreground bg-muted border border-border rounded px-2 py-0.5 w-fit shrink-0"
-                : "font-mono text-[13px] text-muted-foreground whitespace-nowrap shrink-0 tabular-nums"
+                ? "text-[13.5px] text-foreground bg-muted border border-border rounded px-2.5 py-0.5 w-fit shrink-0"
+                : "text-[14.5px] text-muted-foreground whitespace-nowrap shrink-0 tabular-nums"
             }
           >
             {formatDate(article.date)}
           </span>
         </div>
-        <p className="mt-1.5 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+        <p className="mt-1.5 text-[16px] text-muted-foreground leading-relaxed max-w-2xl">
           {article.description}
         </p>
       </Link>
@@ -50,10 +50,10 @@ export default async function WritingPage() {
   return (
     <div className="space-y-8 max-w-2xl">
       <header className="space-y-2">
-        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
-          Writing
+        <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
+          Notes
         </h1>
-        <p className="text-[15.5px] text-muted-foreground leading-relaxed">
+        <p className="text-[16.5px] text-muted-foreground leading-relaxed">
           Thoughts, stories, and reflections on school, software, and life.
         </p>
       </header>

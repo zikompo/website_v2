@@ -1,5 +1,5 @@
 import { StaticImageData } from "next/image";
-import BorderPassLogo from "@/app/components/icons/BorderPass.jpeg";
+import BorderPassLogo from "@/app/components/icons/BorderPassNew.png";
 import UofTAILogo from "@/app/components/icons/UofTAI_Logo.png";
 import RiskLabLogo from "@/app/components/icons/RiskLab.png";
 import OntarioLogo from "@/app/components/icons/ontario.png";

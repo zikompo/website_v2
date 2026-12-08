@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Manrope, Fira_Code } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import ThemeScript from "@/app/components/ThemeScript";
-import { SiteShell } from "@/app/components/SiteShell";
-import { getAllArticles } from "@/lib/mdx";
+import { SpecimenShell } from "@/app/components/SpecimenShell";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -11,34 +10,24 @@ const manrope = Manrope({
   weight: ["400", "500", "600", "700"],
 });
 
-const firaCode = Fira_Code({
-  variable: "--font-fira-code",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
 export const metadata: Metadata = {
-  title: "Zikora Chinedu",
+  title: "Zikora Chinedu — Specimen",
   description:
-    "Software developer & University of Toronto student. Projects, experience, writing, and reading.",
+    "Interactive Swiss editorial portfolio of Zikora Chinedu — CS @ UofT & Software Developer @ BorderPass.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const articles = await getAllArticles();
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
-      <body
-        className={`${manrope.variable} ${firaCode.variable} font-sans antialiased`}
-      >
-        <SiteShell articles={articles}>{children}</SiteShell>
+      <body className={`${manrope.variable} font-sans antialiased`}>
+        <SpecimenShell>{children}</SpecimenShell>
       </body>
     </html>
   );

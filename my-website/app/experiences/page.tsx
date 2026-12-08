@@ -6,10 +6,10 @@ export default function ExperiencesPage() {
   return (
     <div className="space-y-8 max-w-2xl">
       <header className="space-y-2">
-        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
+        <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
           Experience
         </h1>
-        <p className="text-[15.5px] text-muted-foreground leading-relaxed">
+        <p className="text-[16.5px] text-muted-foreground leading-relaxed">
           Engineering, research, and quantitative roles.
         </p>
       </header>

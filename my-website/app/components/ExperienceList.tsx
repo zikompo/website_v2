@@ -49,14 +49,14 @@ const ExperienceRow: React.FC<{
         )}
       </div>
 
-      <div className="flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="text-[15.5px] font-medium text-foreground">
+      <div className="flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+        <span className="text-[16.5px] font-medium text-foreground">
           {exp.title}
         </span>
-        <span className="text-[15px] text-muted-foreground">{exp.company}</span>
+        <span className="text-[16px] text-muted-foreground">{exp.company}</span>
       </div>
 
-      <span className="font-mono text-[13px] text-muted-foreground whitespace-nowrap hidden sm:inline tabular-nums">
+      <span className="text-[14.5px] text-muted-foreground whitespace-nowrap hidden sm:inline tabular-nums">
         {exp.date}
       </span>
 
@@ -110,15 +110,15 @@ const ExperienceRow: React.FC<{
             <div className="pl-12 pr-2 pb-4 pt-1 space-y-2.5">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {exp.tagline && (
-                  <p className="text-[13px] text-foreground/70 font-medium">
+                  <p className="text-[14.5px] text-foreground/75 font-medium">
                     {exp.tagline}
                   </p>
                 )}
-                <p className="font-mono text-xs text-muted-foreground sm:hidden">
+                <p className="text-[13.5px] text-muted-foreground sm:hidden">
                   {exp.date}
                 </p>
               </div>
-              <ul className="space-y-1.5 text-[14.5px] text-muted-foreground leading-relaxed list-disc pl-4">
+              <ul className="space-y-2 text-[15.5px] text-muted-foreground leading-relaxed list-disc pl-4">
                 {exp.description!.map((point, idx) => (
                   <li key={idx}>{point}</li>
                 ))}

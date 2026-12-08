@@ -2,14 +2,19 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import BookReviewCard from "@/app/components/BookReviewCard";
+import { ChevronDown } from "lucide-react";
+import {
+  CurrentlyReadingShelf,
+  ReviewedBookshelf,
+} from "@/app/components/Bookshelf";
 import {
   currentlyReading,
   bookReviews,
   booksRead2025,
   booksRead2026,
 } from "./data";
+import { playUiTick } from "@/lib/sound";
+import { cn } from "@/lib/utils";
 
 function parseBookEntry(entry: string): { title: string; author: string } {
   if (entry.includes(" by ")) {
@@ -33,15 +38,18 @@ const YearLogSection: React.FC<{
     <div className="border-b border-border last:border-b-0">
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          playUiTick("soft");
+          setIsOpen(!isOpen);
+        }}
         aria-expanded={isOpen}
-        className="w-[calc(100%+1rem)] flex items-center justify-between py-3.5 px-2 -mx-2 rounded-md hover:bg-muted/60 transition-colors cursor-pointer"
+        className="w-[calc(100%+1rem)] flex items-center justify-between py-4 px-2 -mx-2 rounded-md hover:bg-muted/60 transition-colors cursor-pointer"
       >
-        <div className="flex items-baseline gap-2.5">
-          <span className="text-[16px] font-medium text-foreground">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[17px] font-medium text-foreground">
             {year}
           </span>
-          <span className="font-mono text-[13px] text-muted-foreground tabular-nums">
+          <span className="text-[14.5px] text-muted-foreground tabular-nums">
             {books.length} books
           </span>
         </div>
@@ -61,23 +69,21 @@ const YearLogSection: React.FC<{
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <ul className="pb-4 pt-1 space-y-2 pl-1">
+            <ul className="pb-5 pt-1 space-y-2.5 pl-1">
               {books.map((entry, idx) => {
                 const { title, author } = parseBookEntry(entry);
                 return (
                   <li
                     key={idx}
-                    className="flex items-baseline justify-between gap-4 text-[15px] leading-relaxed"
+                    className="text-[16px] leading-relaxed text-foreground/90"
                   >
-                    <span className="text-foreground/90">
-                      <span className="italic">{title}</span>
-                      {author && (
-                        <span className="text-muted-foreground">
-                          {" "}
-                          — {author}
-                        </span>
-                      )}
-                    </span>
+                    <span className="italic">{title}</span>
+                    {author && (
+                      <span className="text-muted-foreground">
+                        {" "}
+                        — {author}
+                      </span>
+                    )}
                   </li>
                 );
               })}
@@ -90,69 +96,66 @@ const YearLogSection: React.FC<{
 };
 
 export default function ReadingPage() {
+  const [shelfTab, setShelfTab] = useState<"reviewed" | "current">("reviewed");
+
   return (
     <div className="space-y-12">
-      <header className="space-y-2">
-        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
-          Reading
-        </h1>
-        <p className="text-[15.5px] text-muted-foreground leading-relaxed max-w-xl">
-          Books I&apos;m currently reading, longer-form reviews, and yearly logs.
-        </p>
-      </header>
-
-      {/* Currently Reading */}
-      <section>
-        <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide mb-4">
-          currently reading
-        </h2>
-        <ul className="divide-y divide-border">
-          {currentlyReading.map((book) => (
-            <li key={book.url}>
-              <a
-                href={book.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-baseline justify-between gap-4 py-3 px-2 -mx-2 rounded-md hover:bg-muted/60 transition-colors"
-              >
-                <span className="text-[15.5px] text-foreground">
-                  <span className="italic">{book.title}</span>
-                  <span className="text-muted-foreground"> — {book.author}</span>
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Book Reviews */}
-      <section>
-        <div className="flex items-baseline justify-between gap-4 mb-5">
-          <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide">
-            book reviews
-          </h2>
-          <span className="font-mono text-xs text-muted-foreground/75">
-            click a cover to read
-          </span>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-2">
+          <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
+            Library
+          </h1>
+          <p className="text-[16.5px] text-muted-foreground leading-relaxed max-w-xl">
+            Spines scaled by page count and matched to each cover.
+          </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-5 gap-y-7">
-          {bookReviews.map((book) => (
-            <BookReviewCard
-              key={book.title}
-              title={book.title}
-              author={book.author}
-              imageUrl={book.imageUrl}
-              rating={book.rating}
-              review={book.review}
-            />
-          ))}
+
+        <div className="inline-flex items-center gap-1 text-[14px] border border-border rounded-lg p-1">
+          <button
+            type="button"
+            onClick={() => {
+              playUiTick("soft");
+              setShelfTab("reviewed");
+            }}
+            className={cn(
+              "px-3 py-1 rounded-md transition-colors cursor-pointer font-medium",
+              shelfTab === "reviewed"
+                ? "bg-foreground text-background"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            reviewed
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playUiTick("soft");
+              setShelfTab("current");
+            }}
+            className={cn(
+              "px-3 py-1 rounded-md transition-colors cursor-pointer font-medium",
+              shelfTab === "current"
+                ? "bg-foreground text-background"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            currently reading
+          </button>
         </div>
+      </div>
+
+      {/* Fixed-position 3D Bookshelf (never shifts Y when toggling tabs or opening reviews) */}
+      <section>
+        {shelfTab === "reviewed" ? (
+          <ReviewedBookshelf books={bookReviews} />
+        ) : (
+          <CurrentlyReadingShelf books={currentlyReading} />
+        )}
       </section>
 
       {/* Yearly Reading Log */}
-      <section>
-        <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide mb-3">
+      <section className="pt-4 border-t border-border/70">
+        <h2 className="text-[14.5px] font-medium text-muted-foreground mb-3">
           reading log
         </h2>
         <div>

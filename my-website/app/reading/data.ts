@@ -4,24 +4,37 @@ export interface BookReview {
   imageUrl: string;
   rating: number;
   review: string[];
+  pages: number;
+  spineBg: string;
+  spineFg: string;
+  heightPx: number;
 }
 
 export interface CurrentBook {
   title: string;
   author: string;
   url: string;
+  imageUrl: string;
+  pages: number;
+  spineBg: string;
+  spineFg: string;
+  heightPx: number;
+  bookmarkColor: string;
+  note: string;
 }
 
 export const currentlyReading: CurrentBook[] = [
   {
-    title: "AI Engineering",
-    author: "Chip Huyen",
-    url: "https://www.amazon.com/dp/1098166302",
-  },
-  {
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
-    url: "https://www.amazon.com/dp/0679734503",
+    url: "https://www.amazon.com/dp/0140449132",
+    imageUrl: "https://images.penguinrandomhouse.com/cover/9780140449136",
+    pages: 671,
+    spineBg: "#0d171c",
+    spineFg: "#eef1f2",
+    heightPx: 246,
+    bookmarkColor: "#e86a2c",
+    note: "Slowly working through Dostoevsky's psychological masterpiece on guilt, morality, and redemption.",
   },
 ];
 
@@ -31,6 +44,10 @@ export const bookReviews: BookReview[] = [
     author: "Annie Duke",
     imageUrl: "https://m.media-amazon.com/images/I/71WOIOz0ihL._SY522_.jpg",
     rating: 4,
+    pages: 288,
+    spineBg: "#e44825",
+    spineFg: "#fff7f2",
+    heightPx: 224,
     review: [
       "It is a good book for someone who wants to learn about decision making and how to make better decisions.",
       "I got into it because I recently started playing poker and wanted to understand the psychology behind making decisions when you have incomplete information.",
@@ -42,6 +59,10 @@ export const bookReviews: BookReview[] = [
     author: "Morgan Housel",
     imageUrl: "https://images.renaud-bray.com/images/PG/3440/3440245-gf.jpg",
     rating: 4,
+    pages: 256,
+    spineBg: "#f2f5f2",
+    spineFg: "#2a4d3e",
+    heightPx: 236,
     review: [
       "Great book for someone wanting to understand the emotional and psychological factors that drive our financial decisions. Talks a lot about how our upbringing and experiences shape the way we think about money.",
       "Has a lot of good anecdotes that make the book engaging, and it's an easy read.",
@@ -53,6 +74,10 @@ export const bookReviews: BookReview[] = [
     author: "Viktor Frankl",
     imageUrl: "https://m.media-amazon.com/images/I/612eTMIpONS._SY522_.jpg",
     rating: 4.5,
+    pages: 184,
+    spineBg: "#5c4d57",
+    spineFg: "#f4eef2",
+    heightPx: 230,
     review: [
       "Great book. It was very touching, and there were multiple moments where I had to pause and reflect to try and imagine going through the inhumane conditions that the author and others in the concentration camps had to endure.",
       "The book is about Viktor Frankl's experiences in the concentration camps during WW2 and how he found meaning in his life despite the horrors he endured. He also details methods for finding purpose, such as suffering with dignity.",
@@ -64,6 +89,10 @@ export const bookReviews: BookReview[] = [
     author: "Alexandre Dumas",
     imageUrl: "https://m.media-amazon.com/images/I/811iBn28JdL._SY522_.jpg",
     rating: 5,
+    pages: 1276,
+    spineBg: "#111b20",
+    spineFg: "#f1ede4",
+    heightPx: 252,
     review: [
       "This book is THE revenge tale, and probably one of the best books I've ever read.",
       "The story follows Edmond Dantès, a young sailor who is wrongfully imprisoned and seeks revenge on those who betrayed him.",
@@ -77,6 +106,10 @@ export const bookReviews: BookReview[] = [
     author: "Tara Westover",
     imageUrl: "https://m.media-amazon.com/images/I/418dkB1gnxL.jpg",
     rating: 4,
+    pages: 334,
+    spineBg: "#f2ebd9",
+    spineFg: "#1b3358",
+    heightPx: 228,
     review: [
       "Was a very interesting read, and rather empowering. This book follows the life of Tara, a woman who grew up in an extremely fundamentalist Mormon household, where she was denied access to education. It details how she gradually educates herself and eventually goes on to earn a PhD from Cambridge University.",
       "The book is well-written and engaging. I got rather angry at some parts, especially when she detailed the abuse she and her siblings endured at the hands of their father/brother, and how her family refused to acknowledge it. I even got more frustrated when she kept going back to her family despite the abuse, but I guess that's the power of family.",
@@ -88,6 +121,10 @@ export const bookReviews: BookReview[] = [
     author: "Daniel Keyes",
     imageUrl: "https://m.media-amazon.com/images/I/81HntONlwgL._SY522_.jpg",
     rating: 4.5,
+    pages: 311,
+    spineBg: "#1d2a52",
+    spineFg: "#f2c166",
+    heightPx: 224,
     review: [
       "This book was very touching. It follows the story of Charlie, a man who initially suffers from severe mental disabilities, but undergoes a brain surgery that gives him intelligence.",
       "It reminded me of the importance of showing compassion and empathy towards people different from us. It was kind of sad at times to see how Charlie slowly realized that everyone around him didn't actually care about him, and made fun of him just because he was different.",
@@ -101,6 +138,10 @@ export const bookReviews: BookReview[] = [
     author: "Ben Macintyre",
     imageUrl: "https://m.media-amazon.com/images/I/81grRR9GmML._SY522_.jpg",
     rating: 4,
+    pages: 368,
+    spineBg: "#c4d3df",
+    spineFg: "#9c1f24",
+    heightPx: 234,
     review: [
       "This book is a non-fiction that tells the story of famed British spy Kim Philby, who was actually a double agent for the Soviet Union. It details his life, his relationships with other spies, and the eventual uncoverning of his betrayal.",
       "It kind of surprised me how Philby was able to maintain his cover for so long, and how his closest friends backed him vehemently despite the mounting evidence against him. It was also kind of crazy how Philby basically undermined Western intelligence operations against the Soviets for two decades.",
@@ -113,6 +154,10 @@ export const bookReviews: BookReview[] = [
     author: "John Steinbeck",
     imageUrl: "https://m.media-amazon.com/images/I/71NAX4mpJHL._SY522_.jpg",
     rating: 5,
+    pages: 601,
+    spineBg: "#171713",
+    spineFg: "#eab445",
+    heightPx: 244,
     review: [
       "Possibly the best book I've ever read.",
       "This book goes into the lives of two families, the Trasks and the Hamiltons, who lived in California. This book spans a couple of generations, from around the mid-19th century to the early 20th century.",
@@ -129,6 +174,10 @@ export const bookReviews: BookReview[] = [
     imageUrl:
       "https://m.media-amazon.com/images/I/51yNeZ+SDOL._SY445_SX342_ControlCacheEqualizer_.jpg",
     rating: 4,
+    pages: 328,
+    spineBg: "#ecebe8",
+    spineFg: "#b32028",
+    heightPx: 220,
     review: [
       "(Shorter Review because of exams)",
       "It's a good book.",
@@ -143,6 +192,10 @@ export const bookReviews: BookReview[] = [
     author: "Morgan Housel",
     imageUrl: "https://m.media-amazon.com/images/I/71Pusl9N1AL._SL1500_.jpg",
     rating: 4.5,
+    pages: 256,
+    spineBg: "#f5f7f6",
+    spineFg: "#197a41",
+    heightPx: 242,
     review: [
       "This book talks a lot about the different social and psychological factors that go into our spending habits, and how we can understand their effects on our financial well-being.",
       "I resonated with a lot of the book, and I will definitely be using a lot of the advice in this book when I start my co-op job, as it will be the first time I have a good amount of disposable income.",
@@ -159,6 +212,10 @@ export const bookReviews: BookReview[] = [
     author: "Siddharth Kara",
     imageUrl: "https://m.media-amazon.com/images/I/91SmfS1EMDL._SY522_.jpg",
     rating: 5,
+    pages: 288,
+    spineBg: "#8a3c2d",
+    spineFg: "#f8f4f0",
+    heightPx: 232,
     review: [
       "Cobalt is an essential raw material used in many lithium-ion batteries today, providing the thermal stability and energy density required for devices like smartphones, laptops and electric vehicles. We can assume because of increased technology adoption and increased demand for EVs (with some countries moving towards having mostly electric cars on the road), the demand for cobalt is probably very high right now, and will increase in the future.",
       "DR Congo holds around 50% of the world's cobalt and accounts for over 70% of global production. While industrial operations extract majority of the volume, between 15% to 30% is extracted through artisanal mining, which relies on rudimentary hand tools and employs hundreds of thousands of people.",

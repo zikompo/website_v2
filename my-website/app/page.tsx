@@ -1,8 +1,5 @@
-import { HomeShowcase } from "@/app/components/HomeShowcase";
-import { getAllArticles } from "@/lib/mdx";
+import ReadingPage from "@/app/reading/page";
 
-export default async function Home() {
-  const articles = await getAllArticles();
-
-  return <HomeShowcase articles={articles} />;
+export default function Home() {
+  return <ReadingPage />;
 }

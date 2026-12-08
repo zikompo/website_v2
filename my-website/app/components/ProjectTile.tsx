@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/app/projects/data";
 import { SheetToNotesPreview, WordlePreview } from "./ProjectLivePreview";
+import { playUiTick } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 interface ProjectMediaFrameProps {
@@ -115,23 +116,53 @@ export const ProjectTile: React.FC<ProjectTileProps> = ({
   priority = false,
 }) => {
   const captionMeta = project.metaLabel ?? project.year;
+  const isInteractive = !project.demoMedia && !!project.livePreview;
+
+  const openModal = () => {
+    playUiTick("click");
+    onSelect(project);
+  };
+
+  if (isInteractive) {
+    return (
+      <div className="group block w-full text-left">
+        <div className="relative rounded-xl overflow-hidden bg-card ring-1 ring-inset ring-black/[0.07] dark:ring-white/[0.08] transition-all duration-200 group-hover:ring-black/[0.18] dark:group-hover:ring-white/[0.2]">
+          <ProjectMediaFrame project={project} priority={priority} />
+          <div
+            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/[0.05] dark:ring-white/[0.08]"
+            aria-hidden="true"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={openModal}
+          className="mt-2.5 w-full flex items-baseline justify-between gap-3 px-0.5 text-left cursor-pointer focus:outline-none focus-visible:underline"
+        >
+          <span className="inline-flex items-center gap-1.5 text-[16.5px] font-medium text-foreground group-hover:text-foreground/75 transition-colors truncate">
+            <span>{project.title}</span>
+            <ArrowUpRight className="h-4 w-4 opacity-0 -translate-x-0.5 transition-all duration-200 group-hover:opacity-65 group-hover:translate-x-0 shrink-0" />
+          </span>
+          <span className="text-[14.5px] text-muted-foreground shrink-0 tabular-nums">
+            {captionMeta}
+          </span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <button
       type="button"
-      onClick={() => onSelect(project)}
+      onClick={openModal}
       className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl cursor-pointer"
     >
       <div className="relative rounded-xl overflow-hidden bg-card ring-1 ring-inset ring-black/[0.07] dark:ring-white/[0.08] transition-all duration-200 group-hover:ring-black/[0.18] dark:group-hover:ring-white/[0.2]">
         <ProjectMediaFrame project={project} priority={priority} />
-
-        {/* Subtle inner hairline overlay so bright/dark frames share identical edge crispness */}
         <div
           className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/[0.05] dark:ring-white/[0.08]"
           aria-hidden="true"
         />
-
-        {/* Subtle hover affordance */}
         <span
           className="pointer-events-none absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/85 text-foreground backdrop-blur-sm border border-border/60 opacity-0 translate-y-0.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0"
           aria-hidden="true"
@@ -140,12 +171,11 @@ export const ProjectTile: React.FC<ProjectTileProps> = ({
         </span>
       </div>
 
-      {/* Minimal caption bar */}
       <div className="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
-        <span className="text-[15.5px] font-medium text-foreground group-hover:text-foreground/75 transition-colors truncate">
+        <span className="text-[16.5px] font-medium text-foreground group-hover:text-foreground/75 transition-colors truncate">
           {project.title}
         </span>
-        <span className="font-mono text-[13px] text-muted-foreground shrink-0 tabular-nums">
+        <span className="text-[14.5px] text-muted-foreground shrink-0 tabular-nums">
           {captionMeta}
         </span>
       </div>

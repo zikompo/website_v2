@@ -39,14 +39,14 @@ export function FontSizeControl({ children }: FontSizeControlProps) {
       <div className="flex items-center justify-between gap-4 mb-8">
         <Link
           href="/writing"
-          className="font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
+          className="text-[14.5px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
         >
           <span>←</span>
-          <span>writing</span>
+          <span>notes</span>
         </Link>
 
         <div
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
+          className="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground"
           role="group"
           aria-label="Adjust article text size"
         >
