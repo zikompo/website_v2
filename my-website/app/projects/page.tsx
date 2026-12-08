@@ -1,375 +1,103 @@
 "use client";
-import Layout from "../components/Layout";
-import Heritrace from "@/app/components/icons/Heritrace.png";
-import Salary from "@/app/components/icons/salary.png";
-import Sokoban from "@/app/components/icons/sokoban.png";
-import Paint from "@/app/components/icons/paint.png";
-import Loan from "@/app/components/icons/loan.png";
-import LocateAble from "@/app/components/icons/locateable.jpg";
-import Pothole from "@/app/components/icons/pothole.jpg";
-import Lumen from "@/app/components/icons/lumen.png";
-import Trading from "@/app/components/icons/trading.jpeg";
-import SheetToNotes from "@/app/components/icons/sheettonotes.png";
-import Wordle from "@/app/components/icons/wordle.png";
-import Quest from "@/app/components/icons/quest.png";
 
-import { StaticImageData } from "next/image";
-import { ProjectLinkItem } from "@/components/ui/project-card"; // Import from your new component
-
-// Import your new ProjectCard components
+import React, { useMemo, useState } from "react";
+import { motion } from "motion/react";
+import { ProjectTile } from "@/app/components/ProjectTile";
+import { ProjectDetailModal } from "@/app/components/ProjectDetailModal";
 import {
-  ProjectCardRoot,
-  ProjectCardImage,
-  ProjectCardContent,
-  ProjectCardTitle,
-  ProjectCardHackathonBadge,
-  ProjectCardDescription,
-  ProjectCardTechnologies,
-  ProjectCardLinks,
-} from "@/components/ui/project-card"; // Adjust path if needed
+  projects,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/app/projects/data";
+import { cn } from "@/lib/utils";
 
-import { FaGithub, FaYoutube } from "react-icons/fa";
-import DevpostIcon from "@/app/components/DevpostIcon";
+type FilterValue = "all" | ProjectCategory | "winners";
 
-// Sample Project Data (using the Project interface)
-const sampleProjectsData: Project[] = [
-  {
-    id: "proj10",
-    title: "Sheet to Notes",
-    description:
-      "A falling-notes piano visualizer for MusicXML scores, built for practicing on an iPad. Load a MuseScore export and watch the notes fall onto an on-screen keyboard with hand colours, fingering numbers, and sampled piano playback.",
-    imageUrl: SheetToNotes,
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-    links: [
-      {
-        href: "https://sheettonotes.zikorachinedu.com",
-        label: "Website",
-      },
-      {
-        href: "https://github.com/zikompo/sheet_to_notes",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj11",
-    title: "Multiplayer Wordle Clone",
-    description:
-      "Multiplayer Wordle clone where up to seven players share a lobby code and race through the same puzzle. Live opponent grids show greens and yellows as they land, with optional timed rounds and a session leaderboard scored on guesses used.",
-    imageUrl: Wordle,
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express"],
-    links: [
-      {
-        href: "https://wordle.zikorachinedu.com",
-        label: "Website",
-      },
-      {
-        href: "https://github.com/zikompo/wordle-clone",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj12",
-    title: "Quest",
-    description:
-      "An RPG that gamifies personal development by turning life goals into quests. Pick one of six classes, earn XP across six core stats, and get guidance from an AI party of five specialized agents that surface opportunities, financial advice, and tool recommendations.",
-    imageUrl: Quest,
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "FastAPI",
-      "Python",
-      "MongoDB",
-      "LangChain",
-      "LangGraph",
-      "NextAuth.js",
-      "Framer Motion",
-    ],
-    links: [
-      {
-        href: "https://www.sololeveling.tech",
-        label: "Website",
-      },
-      {
-        href: "https://youtu.be/M5LP0WvI9iQ",
-        label: "Demo",
-        icon: <FaYoutube className="h-4 w-4" />,
-      },
-      {
-        href: "https://devpost.com/software/quest-jrow9d",
-        label: "Devpost",
-        icon: <DevpostIcon className="h-4 w-4" />,
-      },
-      {
-        href: "https://github.com/nathancmaniego/UofTHacks13",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj8",
-    title: "Lumen",
-    description:
-      "Lumen is a mental wellness companion app that analyzes user emotions and provides therapeutic mini-games for personalized emotional support and trend tracking.",
-    imageUrl: Lumen,
-    technologies: [
-      "React",
-      "Vite",
-      "Gemini API",
-      "Typescript",
-      "MongoDB",
-      "Unity",
-      "Framer Motion",
-    ],
-    isHackathonWinner: true,
-    links: [
-      {
-        href: "https://devpost.com/software/lumen-qsgcn4",
-        label: "Devpost",
-        icon: <DevpostIcon className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "proj7",
-    title: "Pot-Hole Risk Assessor",
-    description:
-      "Hardware creation that is meant to be placed underground beneath important roads, and assesses the \
-            likelihood of a pothole forming by using sensors to gather data.",
-    imageUrl: Pothole, // Replace
-    technologies: ["Arduino"],
-    isHackathonWinner: true,
-    links: [
-      {
-        href: "https://youtu.be/Lw7XOLuH0Jc",
-        label: "Demo",
-        icon: <FaYoutube className="h-4 w-4" />,
-      },
-      {
-        href: "https://devpost.com/software/pot-hole-risk-assessor",
-        label: "Devpost",
-        icon: <DevpostIcon className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "proj1",
-    title: "Heritrace",
-    description:
-      "A web application to figure out where you're from based on your name.",
-    imageUrl: Heritrace, // Replace with your image URL or static import
-    // imageUrl: myProjectImage1, // Example with static import
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Stripe",
-      "Prisma",
-    ],
-    links: [
-      {
-        href: "https://github.com/arsencameron/deerhacks25",
-        label: "GitHub",
-        icon: <FaGithub size="1rem" />,
-      },
-      {
-        href: "https://youtu.be/OO03esVLhNg",
-        label: "Demo",
-        icon: <FaYoutube className="h-4 w-4" />,
-      },
-      {
-        href: "https://devpost.com/software/heritrace",
-        label: "Devpost",
-        icon: <DevpostIcon className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "proj2",
-    title: "Salary Prediction Model",
-    description:
-      "A model for predicting salaries. It takes the highest level of educational attainment, \
-            the person's gender, their current job and their years of experience and predicts their salary given their information.",
-    imageUrl: Salary, // Replace
-    technologies: [
-      "Python",
-      "Pandas",
-      "Matplotlib",
-      "Scikit-learn",
-      "NumPy",
-      "Seaborn",
-    ],
-    links: [
-      {
-        href: "https://github.com/zikompo/Salary-ML-Model",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj3",
-    title: "Loan Prediction Model",
-    description:
-      "A model created to predict the likelihood that an individual would default\
-             on their loans using various numerical and categorical factors. ",
-    imageUrl: Loan, // Replace
-    technologies: [
-      "Python",
-      "Pandas",
-      "Matplotlib",
-      "Scikit-learn",
-      "NumPy",
-      "Seaborn",
-    ],
-    links: [
-      {
-        href: "https://github.com/zikompo/Loan_ML_Model",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj4",
-    title: "LocateAble",
-    description:
-      "LocateAble is a website that fosters inclusivity by allowing users to post reviews, rate, \
-            and search for locations on Google Maps based on accessibility, covering a wide range of perspectives.",
-    imageUrl: LocateAble, // Replace
-    technologies: [
-      "React",
-      "PostgreSQL",
-      "Gemini API",
-      "Google Maps API",
-      "Python",
-      "Supabase",
-      "Flask",
-    ],
-    links: [
-      {
-        href: "https://github.com/arsencameron/uofthacks12",
-        label: "Source Code",
-        icon: <FaGithub size="1rem" />,
-      },
-    ],
-  },
-  {
-    id: "proj5",
-    title: "Sokoban",
-    description: "Sokoban, built in Assembly.",
-    imageUrl: Sokoban, // Replace
-    technologies: ["Assembly", "RISC-V 32"],
-    links: [
-      {
-        href: "https://youtu.be/mxxnWkp0m3U",
-        label: "Demo",
-        icon: <FaYoutube className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "proj6",
-    title: "Paint Application",
-    description: "A paint application, built using Java and JavaFX.",
-    imageUrl: Paint, // Replace
-    technologies: ["Java", "JavaFX"],
-    links: [
-      {
-        href: "https://youtu.be/l3glq9MeplM",
-        label: "Demo",
-        icon: <FaYoutube className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "proj9",
-    title: "Trading Simulator",
-    description:
-      "A stock trading simulator with ML prediction engine enabling users to test custom models against real-time market data.",
-    imageUrl: Trading,
-    technologies: [
-      "Python",
-      "Pandas",
-      "Matplotlib",
-      "Scikit-learn",
-      "NumPy",
-      "React",
-      "Node.js",
-      "MongoDB",
-    ],
-    links: [
-      {
-        href: "https://github.com/zikompo/Trading_Simulator",
-        label: "Source Code",
-        icon: <FaGithub className="h-4 w-4" />,
-      },
-    ],
-  },
-
-  // Add more projects...
+const FILTERS: { value: FilterValue; label: string }[] = [
+  { value: "all", label: "all" },
+  { value: "web", label: "web" },
+  { value: "ai-ml", label: "ai / ml" },
+  { value: "systems", label: "systems" },
+  { value: "hardware", label: "hardware" },
+  { value: "winners", label: "winners" },
 ];
 
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string | StaticImageData; // Supports both external URLs and static imports
-  technologies: string[];
-  links: ProjectLinkItem[];
-  isHackathonWinner?: boolean;
-}
-
 export default function ProjectsPage() {
+  const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null,
+  );
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "all") return projects;
+    if (activeFilter === "winners") {
+      return projects.filter((p) => p.isHackathonWinner);
+    }
+    return projects.filter((p) => p.category === activeFilter);
+  }, [activeFilter]);
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <Layout wide={true}>
-        <section className="w-full py-16">
-          <div className="container mx-auto px-4">
-            <h2 className="mb-12 text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              My Projects
-            </h2>
-            <div className="max-w-3xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {sampleProjectsData.map((project) => (
-                  <ProjectCardRoot
-                    key={project.id}
-                    href={project.links[0]?.href}
-                  >
-                    <ProjectCardImage
-                      src={project.imageUrl}
-                      alt={project.title}
-                    />
-                    <ProjectCardContent>
-                      <div className="flex items-start justify-between gap-2">
-                        <ProjectCardTitle className="flex-1 min-w-0">
-                          {project.title}
-                        </ProjectCardTitle>
-                        {project.isHackathonWinner && (
-                          <ProjectCardHackathonBadge className="flex-shrink-0" />
-                        )}
-                      </div>
-                      <ProjectCardDescription>
-                        {project.description}
-                      </ProjectCardDescription>
-                      <ProjectCardTechnologies
-                        technologies={project.technologies}
-                      />
-                    </ProjectCardContent>
-                    <ProjectCardLinks links={project.links} />
-                  </ProjectCardRoot>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      </Layout>
+    <div className="space-y-8">
+      <header className="space-y-2">
+        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
+          Projects
+        </h1>
+        <p className="text-[15.5px] text-muted-foreground leading-relaxed max-w-xl">
+          Tools, experiments, and hackathon builds. Click any tile to inspect
+          details, stack, and links.
+        </p>
+      </header>
+
+      {/* Filter bar */}
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        className="flex flex-wrap items-center gap-1.5"
+      >
+        {FILTERS.map((filter) => {
+          const active = activeFilter === filter.value;
+          return (
+            <button
+              key={filter.value}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setActiveFilter(filter.value)}
+              className={cn(
+                "rounded-md px-3 py-1 font-mono text-[13px] transition-colors cursor-pointer",
+                active
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted",
+              )}
+            >
+              {filter.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Visual 2-column grid */}
+      <motion.div
+        key={activeFilter}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8"
+      >
+        {filteredProjects.map((project, idx) => (
+          <ProjectTile
+            key={project.id}
+            project={project}
+            onSelect={setSelectedProject}
+            priority={idx < 4}
+          />
+        ))}
+      </motion.div>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }

@@ -1,7 +1,15 @@
 "use client";
-import React from 'react';
-import Image, { StaticImageData } from 'next/image';
-import { Star, StarHalf, X } from 'lucide-react';
+
+import React from "react";
+import Image, { StaticImageData } from "next/image";
+import { Star, StarHalf } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface BookReviewModalProps {
   isOpen: boolean;
@@ -9,42 +17,41 @@ interface BookReviewModalProps {
   title: string;
   author: string;
   imageUrl: StaticImageData | string;
-  rating: number; // 1-5 with 0.5 increments
+  rating: number;
   review: string | string[];
 }
 
-const BookReviewModal: React.FC<BookReviewModalProps> = ({ isOpen, onClose, title, author, imageUrl, rating, review }) => {
-  if (!isOpen) return null;
+const BookReviewModal: React.FC<BookReviewModalProps> = ({
+  isOpen,
+  onClose,
+  title,
+  author,
+  imageUrl,
+  rating,
+  review,
+}) => {
+  const paragraphs = Array.isArray(review)
+    ? review
+    : review.split("\n\n").filter(Boolean);
 
   const renderStars = () => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
       if (i <= Math.floor(rating)) {
-        // Full star
         stars.push(
-          <Star
-            key={i}
-            size={20}
-            className="text-yellow-400 fill-yellow-400"
-          />
+          <Star key={i} size={15} className="text-amber-500 fill-amber-500" />,
         );
       } else if (i - 0.5 === rating) {
-        // Half star
         stars.push(
           <StarHalf
             key={i}
-            size={20}
-            className="text-yellow-400 fill-yellow-400"
-          />
+            size={15}
+            className="text-amber-500 fill-amber-500"
+          />,
         );
       } else {
-        // Empty star
         stars.push(
-          <Star
-            key={i}
-            size={20}
-            className="text-muted-foreground/50"
-          />
+          <Star key={i} size={15} className="text-muted-foreground/35" />,
         );
       }
     }
@@ -52,44 +59,47 @@ const BookReviewModal: React.FC<BookReviewModalProps> = ({ isOpen, onClose, titl
   };
 
   return (
-    <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex justify-center items-center p-4" onClick={onClose}>
-      <div className="bg-card rounded-lg shadow-2xl p-6 w-full max-w-2xl relative max-h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Close review"
-        >
-          <X size={24} />
-        </button>
-        <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6">
-          <div className="flex-shrink-0 w-full sm:w-1/3">
-            <Image
-              src={imageUrl}
-              alt={`Cover of ${title}`}
-              width={200}
-              height={300}
-              className="object-contain rounded-md mx-auto"
-            />
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="sm:max-w-2xl bg-background border-border p-6 max-h-[85vh] overflow-y-auto">
+        <div className="flex flex-col sm:flex-row items-start gap-6">
+          <div className="shrink-0 w-32 sm:w-36 mx-auto sm:mx-0">
+            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-md border border-border bg-card">
+              <Image
+                src={imageUrl}
+                alt={`Cover of ${title}`}
+                fill
+                sizes="144px"
+                className="object-cover"
+              />
+            </div>
           </div>
-          <div className="flex-grow">
-            <h2 className="text-3xl font-bold mb-1">{title}</h2>
-            <p className="text-lg text-muted-foreground mb-2 italic">{author}</p>
-            <div className="flex items-center mb-4">{renderStars()}</div>
-            <div className="text-base text-foreground/80 space-y-4">
-              {Array.isArray(review) 
-                ? review.map((paragraph: string, index: number) => (
-                    <p key={index}>{paragraph}</p>
-                  ))
-                : (review as string).split('\n\n').map((paragraph: string, index: number) => (
-                    <p key={index}>{paragraph}</p>
-                  ))
-              }
+
+          <div className="flex-1 min-w-0 space-y-4">
+            <DialogHeader className="text-left space-y-1">
+              <DialogTitle className="text-xl font-semibold tracking-tight text-foreground pr-6">
+                {title}
+              </DialogTitle>
+              <DialogDescription className="text-sm text-muted-foreground italic">
+                {author}
+              </DialogDescription>
+              <div className="flex items-center gap-2 pt-1.5">
+                <div className="flex items-center gap-0.5">{renderStars()}</div>
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                  {rating.toFixed(1)} / 5
+                </span>
+              </div>
+            </DialogHeader>
+
+            <div className="space-y-3.5 text-[14.5px] leading-[1.7] text-foreground/85">
+              {paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
-export default BookReviewModal; 
+export default BookReviewModal;

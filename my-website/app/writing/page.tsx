@@ -1,47 +1,68 @@
 import React from "react";
-import Layout from "../components/Layout";
 import Link from "next/link";
 import { getAllArticles, type ArticleMetadata } from "@/lib/mdx";
 
-const ArticleCard = ({ article }: { article: ArticleMetadata }) => {
+function formatDate(date: string) {
+  if (date === "Living Document") return "living";
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+const ArticleRow = ({ article }: { article: ArticleMetadata }) => {
+  const isLiving = article.date === "Living Document";
+
   return (
-    <article className="border-b border-border pb-6 mb-6 last:border-b-0">
-      <Link href={`/writing/${article.slug}`}>
-        <h2 className="text-2xl font-light text-foreground mb-2 hover:text-muted-foreground transition-colors cursor-pointer">
-          {article.title}
-        </h2>
+    <article className="py-5">
+      <Link
+        href={`/writing/${article.slug}`}
+        className="group block rounded-md px-2.5 py-2 -mx-2.5 -my-2 hover:bg-muted/60 transition-colors"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+          <h2 className="text-[17px] font-medium text-foreground group-hover:text-foreground/80 transition-colors">
+            {article.title}
+          </h2>
+          <span
+            className={
+              isLiving
+                ? "font-mono text-xs text-foreground bg-muted border border-border rounded px-2 py-0.5 w-fit shrink-0"
+                : "font-mono text-[13px] text-muted-foreground whitespace-nowrap shrink-0 tabular-nums"
+            }
+          >
+            {formatDate(article.date)}
+          </span>
+        </div>
+        <p className="mt-1.5 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+          {article.description}
+        </p>
       </Link>
-      <p className="text-muted-foreground text-base mb-2">{article.date}</p>
-      <p className="text-foreground text-base leading-relaxed">
-        {article.description}
-      </p>
     </article>
   );
 };
 
-export default async function Writing() {
+export default async function WritingPage() {
   const articles = await getAllArticles();
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Layout>
-        <div className="max-w-4xl mx-auto py-16">
-          <div className="mb-8">
-            <h1 className="mb-12 text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Writing
-            </h1>
-            <p className="text-muted-foreground text-base">
-              Thoughts, stories, and reflections on various topics.
-            </p>
-          </div>
+    <div className="space-y-8 max-w-2xl">
+      <header className="space-y-2">
+        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
+          Writing
+        </h1>
+        <p className="text-[15.5px] text-muted-foreground leading-relaxed">
+          Thoughts, stories, and reflections on school, software, and life.
+        </p>
+      </header>
 
-          <div className="space-y-0">
-            {articles.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
-        </div>
-      </Layout>
+      <div className="divide-y divide-border">
+        {articles.map((article) => (
+          <ArticleRow key={article.slug} article={article} />
+        ))}
+      </div>
     </div>
   );
 }

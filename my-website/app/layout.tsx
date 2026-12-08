@@ -1,42 +1,44 @@
 import type { Metadata } from "next";
-import { Outfit, Geist_Mono, Roboto_Mono } from "next/font/google";
+import { Manrope, Fira_Code } from "next/font/google";
 import "./globals.css";
 import ThemeScript from "@/app/components/ThemeScript";
+import { SiteShell } from "@/app/components/SiteShell";
+import { getAllArticles } from "@/lib/mdx";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const firaCode = Fira_Code({
+  variable: "--font-fira-code",
   subsets: ["latin"],
-});
-
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: "Zikora Chinedu",
-  description: "Check out my projects, writing, and more.",
+  description:
+    "Software developer & University of Toronto student. Projects, experience, writing, and reading.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const articles = await getAllArticles();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
       <body
-        className={`${outfit.variable} ${geistMono.variable} ${robotoMono.variable} font-sans antialiased`}
+        className={`${manrope.variable} ${firaCode.variable} font-sans antialiased`}
       >
-        {children}
+        <SiteShell articles={articles}>{children}</SiteShell>
       </body>
     </html>
   );

@@ -1,33 +1,37 @@
+"use client";
+
 import { useState, useEffect, useCallback } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 export function useTheme() {
-    const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
-    useEffect(() => {
-        const storedTheme = localStorage.getItem("theme") as Theme | null;
-        if (storedTheme && (storedTheme === "light" || storedTheme === "dark")) {
-            setThemeState(storedTheme);
-        } else {
-            // If no stored theme, detect system preference
-            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            setThemeState(systemTheme);
-        }
-    }, []);
+  useEffect(() => {
+    const stored = localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") {
+      setThemeState(stored);
+      document.documentElement.classList.toggle("dark", stored === "dark");
+    } else {
+      const isDark =
+        document.documentElement.classList.contains("dark") ||
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setThemeState(isDark ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", isDark);
+    }
+    setMounted(true);
+  }, []);
 
-    const applyTheme = useCallback((themeToApply: Theme) => {
-        document.documentElement.classList.toggle("dark", themeToApply === "dark");
-    }, []);
-    
-    useEffect(() => {
-        applyTheme(theme);
-    }, [theme, applyTheme]);
+  const setTheme = useCallback((newTheme: Theme) => {
+    localStorage.setItem("theme", newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    setThemeState(newTheme);
+  }, []);
 
-    const setTheme = (newTheme: Theme) => {
-        localStorage.setItem("theme", newTheme);
-        setThemeState(newTheme);
-    };
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme, setTheme]);
 
-    return { theme, setTheme };
-} 
+  return { theme, setTheme, toggleTheme, mounted };
+}

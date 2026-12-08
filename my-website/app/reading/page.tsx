@@ -1,10 +1,9 @@
 "use client";
+
 import React, { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import * as motion from "motion/react-client";
-import Layout from "../components/Layout";
-import BookReviewCard from "../components/BookReviewCard";
-import AnimatedBulletPoint from "../components/AnimatedBulletPoint";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import BookReviewCard from "@/app/components/BookReviewCard";
 import {
   currentlyReading,
   bookReviews,
@@ -12,201 +11,155 @@ import {
   booksRead2026,
 } from "./data";
 
-const ReadingPage = () => {
-  const [showBooksRead, setShowBooksRead] = useState(false);
-  const [showBooks2025, setShowBooks2025] = useState(false);
-  const [showBooks2026, setShowBooks2026] = useState(false);
-  const [showCurrentlyReading, setShowCurrentlyReading] = useState(false);
+function parseBookEntry(entry: string): { title: string; author: string } {
+  if (entry.includes(" by ")) {
+    const idx = entry.lastIndexOf(" by ");
+    return {
+      title: entry.slice(0, idx),
+      author: entry.slice(idx + 4),
+    };
+  }
+  return { title: entry, author: "" };
+}
 
-  const listVariants = {
-    hidden: { opacity: 0, height: 0 },
-    visible: {
-      opacity: 1,
-      height: "auto",
-      transition: {
-        duration: 0.4,
-        ease: "easeInOut",
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-    exit: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut",
-      },
-    },
-  };
+const YearLogSection: React.FC<{
+  year: string;
+  books: string[];
+  defaultOpen?: boolean;
+}> = ({ year, books, defaultOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="flex flex-col min-h-screen text-[23px]">
-      <Layout>
-        <div className="space-y-6 py-16">
-          <h1 className="text-4xl font-bold font-sans text-center">
-            Reading List
-          </h1>
-
-          {/* Currently Reading Section */}
-          <div className="">
-            <button
-              onClick={() => setShowCurrentlyReading(!showCurrentlyReading)}
-              className="flex items-center gap-2 text-xl font-semibold hover:opacity-70 transition-opacity"
-            >
-              <span>Currently Reading ({currentlyReading.length})</span>
-              {showCurrentlyReading ? (
-                <ChevronUp size={20} />
-              ) : (
-                <ChevronDown size={20} />
-              )}
-            </button>
-
-            <motion.div
-              initial="hidden"
-              animate={showCurrentlyReading ? "visible" : "exit"}
-              variants={listVariants}
-              style={{ overflow: "hidden" }}
-            >
-              <div className="space-y-4">
-                <div className="space-y-2 text-xl pl-4">
-                  {currentlyReading.map((book) => (
-                    <AnimatedBulletPoint key={book.url}>
-                      <i>{book.title}</i>
-                      <span className="ml-1"> by {book.author}</span>
-                    </AnimatedBulletPoint>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Books I've Read Section */}
-          <div className="">
-            <button
-              onClick={() => setShowBooksRead(!showBooksRead)}
-              className="flex items-center gap-2 text-xl font-semibold hover:opacity-70 transition-opacity"
-            >
-              <span>
-                Books I&apos;ve Read (
-                {booksRead2025.length + booksRead2026.length})
-              </span>
-              {showBooksRead ? (
-                <ChevronUp size={20} />
-              ) : (
-                <ChevronDown size={20} />
-              )}
-            </button>
-
-            <motion.div
-              initial="hidden"
-              animate={showBooksRead ? "visible" : "exit"}
-              variants={listVariants}
-              style={{ overflow: "hidden" }}
-            >
-              <div className="space-y-4 pl-4">
-                {/* 2026 Sub-dropdown */}
-                <div>
-                  <button
-                    onClick={() => setShowBooks2026(!showBooks2026)}
-                    className="flex items-center gap-2 text-lg font-medium hover:opacity-70 transition-opacity"
-                  >
-                    <span>2026 ({booksRead2026.length})</span>
-                    {showBooks2026 ? (
-                      <ChevronUp size={18} />
-                    ) : (
-                      <ChevronDown size={18} />
-                    )}
-                  </button>
-
-                  <motion.div
-                    initial="hidden"
-                    animate={showBooks2026 ? "visible" : "exit"}
-                    variants={listVariants}
-                    style={{ overflow: "hidden" }}
-                  >
-                    <div className="space-y-2 text-xl pl-4">
-                      {booksRead2026.map((book, index) => {
-                        const [title, author] = book.includes(" by ")
-                          ? book.split(" by ")
-                          : [book, ""];
-                        return (
-                          <AnimatedBulletPoint key={index}>
-                            <i>{title}</i>
-                            {author && (
-                              <span className="ml-1"> by {author}</span>
-                            )}
-                          </AnimatedBulletPoint>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* 2025 Sub-dropdown */}
-                <div>
-                  <button
-                    onClick={() => setShowBooks2025(!showBooks2025)}
-                    className="flex items-center gap-2 text-lg font-medium hover:opacity-70 transition-opacity"
-                  >
-                    <span>2025 ({booksRead2025.length})</span>
-                    {showBooks2025 ? (
-                      <ChevronUp size={18} />
-                    ) : (
-                      <ChevronDown size={18} />
-                    )}
-                  </button>
-
-                  <motion.div
-                    initial="hidden"
-                    animate={showBooks2025 ? "visible" : "exit"}
-                    variants={listVariants}
-                    style={{ overflow: "hidden" }}
-                  >
-                    <div className="space-y-2 text-xl pl-4">
-                      {booksRead2025.map((book, index) => {
-                        const [title, author] = book.includes(" by ")
-                          ? book.split(" by ")
-                          : [book, ""];
-                        return (
-                          <AnimatedBulletPoint key={index}>
-                            <i>{title}</i>
-                            {author && (
-                              <span className="ml-1"> by {author}</span>
-                            )}
-                          </AnimatedBulletPoint>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Book Reviews Section */}
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold font-sans">Book Reviews</h2>
-            <p className="text-center text-muted-foreground text-sm mb-4 md:hidden">
-              Tap on a book to see the review
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bookReviews.map((book, index) => (
-                <BookReviewCard
-                  key={index}
-                  title={book.title}
-                  author={book.author}
-                  imageUrl={book.imageUrl}
-                  rating={book.rating}
-                  review={book.review}
-                />
-              ))}
-            </div>
-          </div>
+    <div className="border-b border-border last:border-b-0">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        className="w-[calc(100%+1rem)] flex items-center justify-between py-3.5 px-2 -mx-2 rounded-md hover:bg-muted/60 transition-colors cursor-pointer"
+      >
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-[16px] font-medium text-foreground">
+            {year}
+          </span>
+          <span className="font-mono text-[13px] text-muted-foreground tabular-nums">
+            {books.length} books
+          </span>
         </div>
-      </Layout>
+        <ChevronDown
+          className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${
+            isOpen ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <ul className="pb-4 pt-1 space-y-2 pl-1">
+              {books.map((entry, idx) => {
+                const { title, author } = parseBookEntry(entry);
+                return (
+                  <li
+                    key={idx}
+                    className="flex items-baseline justify-between gap-4 text-[15px] leading-relaxed"
+                  >
+                    <span className="text-foreground/90">
+                      <span className="italic">{title}</span>
+                      {author && (
+                        <span className="text-muted-foreground">
+                          {" "}
+                          — {author}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
 
-export default ReadingPage;
+export default function ReadingPage() {
+  return (
+    <div className="space-y-12">
+      <header className="space-y-2">
+        <h1 className="text-[28px] sm:text-[30px] font-semibold tracking-tight text-foreground">
+          Reading
+        </h1>
+        <p className="text-[15.5px] text-muted-foreground leading-relaxed max-w-xl">
+          Books I&apos;m currently reading, longer-form reviews, and yearly logs.
+        </p>
+      </header>
+
+      {/* Currently Reading */}
+      <section>
+        <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide mb-4">
+          currently reading
+        </h2>
+        <ul className="divide-y divide-border">
+          {currentlyReading.map((book) => (
+            <li key={book.url}>
+              <a
+                href={book.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-baseline justify-between gap-4 py-3 px-2 -mx-2 rounded-md hover:bg-muted/60 transition-colors"
+              >
+                <span className="text-[15.5px] text-foreground">
+                  <span className="italic">{book.title}</span>
+                  <span className="text-muted-foreground"> — {book.author}</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Book Reviews */}
+      <section>
+        <div className="flex items-baseline justify-between gap-4 mb-5">
+          <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide">
+            book reviews
+          </h2>
+          <span className="font-mono text-xs text-muted-foreground/75">
+            click a cover to read
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-5 gap-y-7">
+          {bookReviews.map((book) => (
+            <BookReviewCard
+              key={book.title}
+              title={book.title}
+              author={book.author}
+              imageUrl={book.imageUrl}
+              rating={book.rating}
+              review={book.review}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Yearly Reading Log */}
+      <section>
+        <h2 className="font-mono text-[13px] text-muted-foreground tracking-wide mb-3">
+          reading log
+        </h2>
+        <div>
+          <YearLogSection year="2026" books={booksRead2026} defaultOpen />
+          <YearLogSection year="2025" books={booksRead2025} />
+        </div>
+      </section>
+    </div>
+  );
+}
