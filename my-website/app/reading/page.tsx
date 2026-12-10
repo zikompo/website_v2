@@ -110,7 +110,7 @@ export default function ReadingPage() {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 text-[14px] border border-border rounded-lg p-1">
+        <div className="inline-grid grid-cols-2 items-center gap-1 text-[14px] border border-border rounded-lg p-1">
           <button
             type="button"
             onClick={() => {
@@ -118,7 +118,7 @@ export default function ReadingPage() {
               setShelfTab("reviewed");
             }}
             className={cn(
-              "px-3 py-1 rounded-md transition-colors cursor-pointer font-medium",
+              "px-3.5 py-1 rounded-md transition-colors cursor-pointer font-medium text-center whitespace-nowrap",
               shelfTab === "reviewed"
                 ? "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground",
@@ -133,7 +133,7 @@ export default function ReadingPage() {
               setShelfTab("current");
             }}
             className={cn(
-              "px-3 py-1 rounded-md transition-colors cursor-pointer font-medium",
+              "px-3.5 py-1 rounded-md transition-colors cursor-pointer font-medium text-center whitespace-nowrap",
               shelfTab === "current"
                 ? "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground",

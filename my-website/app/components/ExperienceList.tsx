@@ -20,7 +20,11 @@ const ExperienceRow: React.FC<{
 
   const content = (
     <div className="flex items-center gap-4 py-3.5">
-      <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md ring-1 ring-inset ring-black/[0.06] dark:ring-white/[0.08] bg-card">
+      <div
+        className={`relative h-8 w-8 shrink-0 overflow-hidden rounded-md ring-1 ring-inset ring-black/[0.06] dark:ring-white/[0.08] ${
+          exp.lightLogoBg ? "bg-white" : "bg-card"
+        }`}
+      >
         {exp.logoDark ? (
           <>
             <Image
@@ -44,7 +48,7 @@ const ExperienceRow: React.FC<{
             alt={exp.company}
             fill
             sizes="32px"
-            className="object-cover"
+            className={exp.lightLogoBg ? "object-contain p-1" : "object-cover"}
           />
         )}
       </div>

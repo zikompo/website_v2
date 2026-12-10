@@ -11,9 +11,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Zikora Chinedu — Specimen",
+  title: "Zikora Chinedu",
   description:
-    "Interactive Swiss editorial portfolio of Zikora Chinedu — CS @ UofT & Software Developer @ BorderPass.",
+    "Personal website of Zikora Chinedu — CS @ UofT & Software Developer @ BorderPass.",
 };
 
 export default function RootLayout({

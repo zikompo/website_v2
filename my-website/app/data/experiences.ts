@@ -14,6 +14,7 @@ export interface ExperienceItem {
   company: string;
   logo: StaticImageData;
   logoDark?: StaticImageData;
+  lightLogoBg?: boolean;
   date: string;
   tagline?: string;
   description?: string[];
@@ -28,6 +29,11 @@ export const experiences: ExperienceItem[] = [
     logo: BorderPassLogo,
     date: "May 2026 – Present",
     tagline: "AI-powered immigration legaltech platform",
+    description: [
+      "Replaced a single consent modal with staged server-side capture; signup consent rose from 68% to 75%.",
+      "Scaled IRCC status tracking from 2 application types to 31, merging 4 duplicate React components into one.",
+      "Gated biometrics payment-state changes behind a 13-rule authorization layer with structured audit logs.",
+    ],
     href: "https://borderpass.ai",
   },
   {
@@ -50,16 +56,17 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: "ops",
-    title: "Software Engineer Intern",
+    title: "Software Engineering Intern",
     company: "Ontario Public Service",
     logo: OntarioLogo,
     logoDark: OntarioDarkLogo,
     date: "May – Aug 2025",
     tagline: "Internal collaboration platform",
     description: [
-      "Built a collaboration platform serving 400+ OPS employees, with anonymous posting and AI-powered content enhancement that increased post engagement by 40% in user testing.",
-      "Shipped 15+ responsive React/TypeScript components with Tailwind CSS, optimized via lazy loading and memoization to hit a 93 Lighthouse score and sub-2s loads.",
-      "Built a super admin interface on Express.js with PostgreSQL/Drizzle ORM, cutting manual oversight time by 50%.",
+      "Built a full-stack collaboration platform for OPS employees in React, Express.js, and PostgreSQL.",
+      "Secured access with JWT sessions, bcrypt password hashing, and role-based access control.",
+      "Raised Lighthouse score to 93/100 with sub-2s loads via server-side rendering and dynamic chunk splitting.",
+      "Created an admin interface with Express.js and PostgreSQL, reducing manual oversight by 50%.",
     ],
     href: "https://www.ontario.ca/page/government-ontario",
   },
@@ -71,9 +78,9 @@ export const experiences: ExperienceItem[] = [
     date: "Jan – Sep 2025",
     tagline: "Financial e-learning platform",
     description: [
-      "Built the frontend of a financial e-learning platform: notification system, multi-role auth, and a responsive course management UI for students and teachers.",
-      "Implemented authentication with NextAuth.js (JWT + bcrypt) supporting role-based access for students, teachers, and admins across multiple schools.",
-      "Built a real-time notification system with conditional rendering and state management, cutting page load times by 25%.",
+      "Built a multi-tenant PostgreSQL schema with subdomain routing and per-role student and teacher permissions.",
+      "Built real-time announcements and messaging with Firebase Functions and Firestore.",
+      "Improved page load times by 25% through centralized AWS S3 asset storage and SVG optimization.",
     ],
     href: "https://wealthseed.ca",
   },
@@ -82,6 +89,7 @@ export const experiences: ExperienceItem[] = [
     title: "Quantitative Finance Analyst",
     company: "Sharpe Financial Research Group",
     logo: SharpeLogo,
+    lightLogoBg: true,
     date: "Jul 2024 – Apr 2025",
     tagline: "Algorithmic trading research",
     description: [

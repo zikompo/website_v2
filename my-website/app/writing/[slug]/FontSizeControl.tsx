@@ -36,7 +36,7 @@ export function FontSizeControl({ children }: FontSizeControlProps) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4 mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <Link
           href="/writing"
           className="text-[14.5px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
@@ -46,31 +46,38 @@ export function FontSizeControl({ children }: FontSizeControlProps) {
         </Link>
 
         <div
-          className="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground"
+          className="inline-flex items-center gap-2 text-[14px] text-muted-foreground"
           role="group"
-          aria-label="Adjust article text size"
+          aria-label="Adjust article font size"
         >
-          <button
-            type="button"
-            onClick={() => updateSize(fontSize - STEP)}
-            disabled={fontSize <= MIN_SIZE}
-            className="px-1.5 py-0.5 rounded hover:bg-muted hover:text-foreground disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
-            aria-label="Decrease text size"
-          >
-            A-
-          </button>
-          <span className="w-7 text-center tabular-nums text-muted-foreground/75">
-            {mounted ? `${fontSize}` : `${DEFAULT_SIZE}`}
+          <span className="text-[13.5px] text-muted-foreground/85">
+            Font size
           </span>
-          <button
-            type="button"
-            onClick={() => updateSize(fontSize + STEP)}
-            disabled={fontSize >= MAX_SIZE}
-            className="px-1.5 py-0.5 rounded hover:bg-muted hover:text-foreground disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
-            aria-label="Increase text size"
-          >
-            A+
-          </button>
+          <div className="inline-flex items-center gap-0.5 rounded-md border border-border p-0.5">
+            <button
+              type="button"
+              onClick={() => updateSize(fontSize - STEP)}
+              disabled={fontSize <= MIN_SIZE}
+              title="Decrease font size"
+              className="px-2 py-0.5 rounded hover:bg-muted hover:text-foreground disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default font-medium"
+              aria-label="Decrease font size"
+            >
+              A−
+            </button>
+            <span className="w-11 text-center tabular-nums text-[13px] text-foreground/80">
+              {mounted ? `${fontSize}px` : `${DEFAULT_SIZE}px`}
+            </span>
+            <button
+              type="button"
+              onClick={() => updateSize(fontSize + STEP)}
+              disabled={fontSize >= MAX_SIZE}
+              title="Increase font size"
+              className="px-2 py-0.5 rounded hover:bg-muted hover:text-foreground disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default font-medium"
+              aria-label="Increase font size"
+            >
+              A+
+            </button>
+          </div>
         </div>
       </div>
 
