@@ -58,6 +58,15 @@ function renderStars(rating: number) {
 /* Gentle 12deg 3D perspective angle + bold, clearly legible heel ratings.    */
 /* -------------------------------------------------------------------------- */
 
+function spineTitleFontSize(title: string, heightPx: number): number {
+  const availH = heightPx - 56;
+  const maxPx = 12.5;
+  const minPx = 9.5;
+  const fitted = availH / (title.length * 0.7);
+  if (fitted >= maxPx) return maxPx;
+  return Math.max(minPx, Math.floor(fitted * 2) / 2);
+}
+
 interface ShelfBookProps {
   title: string;
   author: string;
@@ -176,10 +185,24 @@ const ShelfBook: React.FC<ShelfBookProps> = ({
               aria-hidden="true"
             />
 
-            <div className="flex-1 w-full flex items-center justify-center pt-4 pb-2 px-1 overflow-hidden">
-              <span className="book-spine-text text-[12.5px] font-semibold tracking-wide leading-none truncate max-h-[168px]">
-                {title}
-              </span>
+            <div className="flex-1 w-full flex items-center justify-center pt-3.5 pb-1.5 px-1 overflow-hidden">
+              {(() => {
+                const fontSize = spineTitleFontSize(title, heightPx);
+                return (
+                  <span
+                    className={cn(
+                      "book-spine-text font-semibold leading-none truncate",
+                      fontSize >= 12 ? "tracking-wide" : "tracking-normal",
+                    )}
+                    style={{
+                      fontSize: `${fontSize}px`,
+                      maxHeight: `${heightPx - 54}px`,
+                    }}
+                  >
+                    {title}
+                  </span>
+                );
+              })()}
             </div>
 
             <div className="w-full h-9 shrink-0 border-t border-current/20 flex items-center justify-center">
@@ -391,6 +414,10 @@ export const CurrentlyReadingShelf: React.FC<CurrentlyReadingShelfProps> = ({
 /* 2. Reviewed Books 3D Shelf (In-place 3D expansion + rating & review below) */
 /* -------------------------------------------------------------------------- */
 
+function formatRating(rating: number): string {
+  return Number.isInteger(rating) ? String(rating) : rating.toFixed(1);
+}
+
 interface ReviewedBookshelfProps {
   books: BookReview[];
 }
@@ -425,7 +452,7 @@ export const ReviewedBookshelf: React.FC<ReviewedBookshelfProps> = ({
                 spineFg={book.spineFg}
                 pages={book.pages}
                 heightPx={book.heightPx}
-                ratingLabel={book.rating.toFixed(1)}
+                ratingLabel={formatRating(book.rating)}
                 isOpen={selectedIndex === idx}
                 onToggle={() =>
                   setSelectedIndex(selectedIndex === idx ? null : idx)
@@ -451,7 +478,7 @@ export const ReviewedBookshelf: React.FC<ReviewedBookshelfProps> = ({
           )}
           {hovered && (
             <span className="shrink-0 tabular-nums text-[14px] text-foreground/80">
-              {hovered.rating.toFixed(1)} / 5 · {hovered.pages}p
+              {formatRating(hovered.rating)} / 5 · {hovered.pages}p
             </span>
           )}
         </div>
@@ -481,7 +508,7 @@ export const ReviewedBookshelf: React.FC<ReviewedBookshelfProps> = ({
                     {renderStars(selectedBook.rating)}
                   </div>
                   <span className="text-[15px] font-semibold text-foreground/90 tabular-nums">
-                    {selectedBook.rating.toFixed(1)} / 5
+                    {formatRating(selectedBook.rating)} / 5
                   </span>
                 </div>
               </div>

@@ -1,13 +1,49 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "CMU Sans Serif";
+  src: url("/fonts/cmu-sans-serif-500-roman.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 113%;
+}
+
+@font-face {
+  font-family: "CMU Sans Serif";
+  src: url("/fonts/cmu-sans-serif-500-italic.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 113%;
+}
+
+@font-face {
+  font-family: "CMU Sans Serif";
+  src: url("/fonts/cmu-sans-serif-700-roman.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 113%;
+}
+
+@font-face {
+  font-family: "CMU Sans Serif";
+  src: url("/fonts/cmu-sans-serif-700-italic.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 113%;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "CMU Sans Serif", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "CMU Sans Serif", ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -31,7 +67,7 @@
 }
 
 :root {
-  --default-font-family: var(--font-manrope);
+  --default-font-family: "CMU Sans Serif", ui-sans-serif, system-ui, sans-serif;
   --radius: 0.625rem;
   --background: #ffffff;
   --foreground: #0e0e0f;

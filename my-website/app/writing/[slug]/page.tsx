@@ -28,7 +28,7 @@ export default async function ArticlePage({ params }: Props) {
   const { default: MDXContent } = article;
 
   return (
-    <article className="max-w-[66ch]">
+    <article className="max-w-[66ch] mx-auto">
       <FontSizeControl slug={slug}>
         <div className="prose dark:prose-invert max-w-none">
           <MDXContent />

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { playUiTick } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,8 @@ interface ThemeToggleProps {
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
   const { theme, toggleTheme, mounted } = useTheme();
-  const nextLabel = theme === "dark" ? "light" : "dark";
+  const isDark = theme === "dark";
+  const nextLabel = isDark ? "light" : "dark";
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     playUiTick("switch");
@@ -64,12 +66,21 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
       type="button"
       onClick={handleClick}
       className={cn(
-        "text-[14px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer select-none",
+        "inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer select-none",
         className,
       )}
       aria-label={mounted ? `Switch to ${nextLabel} mode` : "Toggle color theme"}
+      title={mounted ? `Switch to ${nextLabel} mode` : "Toggle color theme"}
     >
-      {mounted ? nextLabel : "\u00A0"}
+      {mounted ? (
+        isDark ? (
+          <Sun className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <Moon className="h-4 w-4" aria-hidden="true" />
+        )
+      ) : (
+        <span className="h-4 w-4" aria-hidden="true" />
+      )}
     </button>
   );
 };

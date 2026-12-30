@@ -251,7 +251,7 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
         <aside className="hidden lg:flex lg:flex-col lg:justify-between w-[385px] xl:w-[415px] shrink-0 sticky top-0 h-screen px-10 py-8 border-r border-border/80 overflow-y-auto">
           <div className="space-y-6">
             {/* Identity & tactile controls */}
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex items-center justify-between gap-4">
               <Link
                 href="/"
                 onClick={() => playUiTick("soft")}
@@ -259,7 +259,7 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
               >
                 Zikora Chinedu
               </Link>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <SoundToggle />
                 <ThemeToggle />
               </div>

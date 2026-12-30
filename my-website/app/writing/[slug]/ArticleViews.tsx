@@ -57,14 +57,19 @@ export const ArticleViews: React.FC<{ slug: string }> = ({ slug }) => {
     };
   }, [slug]);
 
+  const label =
+    views !== null
+      ? `${views.toLocaleString()} ${views === 1 ? "view" : "views"}`
+      : "Views";
+
   return (
-    <span className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground tabular-nums">
+    <span
+      title={label}
+      aria-label={label}
+      className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground tabular-nums"
+    >
       <Eye className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-      <span>
-        {views !== null
-          ? `${views.toLocaleString()} ${views === 1 ? "view" : "views"}`
-          : "— views"}
-      </span>
+      <span>{views !== null ? views.toLocaleString() : "—"}</span>
     </span>
   );
 };
