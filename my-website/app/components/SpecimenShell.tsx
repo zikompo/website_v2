@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
-import { SiteMeta } from "./SiteMeta";
 import BorderPassLogo from "@/app/components/icons/BorderPassNew.png";
 import UofTLogo from "@/app/components/icons/UofTLogo.jpg";
 import { playUiTick } from "@/lib/sound";
@@ -26,35 +25,35 @@ interface SpecimenNavItem {
 const SPECIMENS: SpecimenNavItem[] = [
   {
     num: "01",
-    label: "library",
-    subtitle: "currently reading & reviews",
+    label: "projects",
+    subtitle: "case studies & demos",
     href: "/",
-    specimenTag: "01 / 04 · LIBRARY",
-    match: (p) => p === "/" || p === "/reading" || p.startsWith("/reading/"),
+    specimenTag: "01 / 04 · PROJECTS",
+    match: (p) => p === "/" || p === "/projects" || p.startsWith("/projects/"),
   },
   {
     num: "02",
-    label: "projects",
-    subtitle: "interactive builds & work",
-    href: "/projects",
-    specimenTag: "02 / 04 · PROJECTS",
-    match: (p) => p === "/projects" || p.startsWith("/projects/"),
+    label: "experience",
+    subtitle: "engineering & research",
+    href: "/experiences",
+    specimenTag: "02 / 04 · EXPERIENCE",
+    match: (p) => p === "/experiences" || p.startsWith("/experiences/"),
   },
   {
     num: "03",
-    label: "notes",
+    label: "blogs",
     subtitle: "essays & reflections",
     href: "/writing",
-    specimenTag: "03 / 04 · NOTES",
+    specimenTag: "03 / 04 · BLOGS",
     match: (p) => p === "/writing" || p.startsWith("/writing/"),
   },
   {
     num: "04",
-    label: "experience",
-    subtitle: "engineering & research",
-    href: "/experiences",
-    specimenTag: "04 / 04 · EXPERIENCE",
-    match: (p) => p === "/experiences" || p.startsWith("/experiences/"),
+    label: "library",
+    subtitle: "currently reading & reviews",
+    href: "/reading",
+    specimenTag: "04 / 04 · LIBRARY",
+    match: (p) => p === "/reading" || p.startsWith("/reading/"),
   },
 ];
 
@@ -102,10 +101,8 @@ const BioBlock: React.FC = () => (
       , where I build AI-powered legaltech for immigration.
     </p>
     <p>
-      Outside of work and school, I like building tools I actually use—like a
-      falling-notes piano visualizer for practicing on my iPad and a multiplayer
-      Wordle clone to race friends—alongside reading, writing, going to the gym,
-      and playing soccer.
+      Outside of work and school, I like building tools I actually use,
+      reading, writing, going to the gym, and playing soccer.
     </p>
   </div>
 );
@@ -224,27 +221,24 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
 
                 <BioBlock />
 
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-border/70">
-                  <div className="flex items-center gap-5 text-[15px]">
-                    {SOCIALS.map((s) => (
-                      <a
-                        key={s.href}
-                        href={s.href}
-                        target={
-                          s.href.startsWith("mailto:") ? undefined : "_blank"
-                        }
-                        rel={
-                          s.href.startsWith("mailto:")
-                            ? undefined
-                            : "noopener noreferrer"
-                        }
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        {s.label}
-                      </a>
-                    ))}
-                  </div>
-                  <SiteMeta />
+                <div className="pt-2 flex items-center gap-5 text-[15px] border-t border-border/70">
+                  {SOCIALS.map((s) => (
+                    <a
+                      key={s.href}
+                      href={s.href}
+                      target={
+                        s.href.startsWith("mailto:") ? undefined : "_blank"
+                      }
+                      rel={
+                        s.href.startsWith("mailto:")
+                          ? undefined
+                          : "noopener noreferrer"
+                      }
+                      className="text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -348,8 +342,8 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
             </nav>
           </div>
 
-          {/* Bottom socials & metadata */}
-          <div className="pt-5 space-y-3">
+          {/* Bottom socials */}
+          <div className="pt-5">
             <div className="flex items-center gap-5 text-[15px]">
               {SOCIALS.map((s) => (
                 <a
@@ -367,14 +361,13 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
                 </a>
               ))}
             </div>
-            <SiteMeta />
           </div>
         </aside>
 
         {/* RIGHT STAGE — ALWAYS TOP-ANCHORED (STATIC POSITION) */}
-        <div className="flex-1 min-w-0 flex flex-col px-5 sm:px-8 lg:px-12 xl:px-16 py-6 lg:py-10">
+        <div className="flex-1 min-w-0 flex flex-col px-5 sm:px-8 lg:px-12 xl:px-16 py-5 lg:py-7">
           {/* Desktop top header bar */}
-          <div className="hidden lg:flex items-center justify-between gap-4 pb-5 border-b border-border/80">
+          <div className="hidden lg:flex items-center justify-between gap-4 pb-3.5 border-b border-border/80">
             <span className="text-[14px] font-medium tracking-wide text-muted-foreground tabular-nums">
               {current.specimenTag}
             </span>
@@ -400,30 +393,27 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
           </div>
 
           {/* Static top-anchored content container */}
-          <main className="flex-1 w-full max-w-[940px] lg:pt-10 pb-12">
+          <main className="flex-1 w-full max-w-[940px] lg:pt-6 pb-10">
             {children}
           </main>
 
           {/* Compact mobile footer */}
-          <footer className="lg:hidden border-t border-border/70 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-5 text-[14.5px]">
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.href}
-                  href={s.href}
-                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={
-                    s.href.startsWith("mailto:")
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
-            <SiteMeta />
+          <footer className="lg:hidden border-t border-border/70 pt-5 pb-4 flex items-center gap-5 text-[14.5px]">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={
+                  s.href.startsWith("mailto:")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {s.label}
+              </a>
+            ))}
           </footer>
         </div>
       </div>

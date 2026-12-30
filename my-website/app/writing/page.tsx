@@ -48,10 +48,10 @@ export default async function WritingPage() {
   const articles = await getAllArticles();
 
   return (
-    <div className="space-y-8 max-w-2xl">
-      <header className="space-y-2">
+    <div className="space-y-6 max-w-2xl">
+      <header className="space-y-1.5">
         <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
-          Notes
+          Blogs
         </h1>
         <p className="text-[16.5px] text-muted-foreground leading-relaxed">
           Thoughts, stories, and reflections on school, software, and life.

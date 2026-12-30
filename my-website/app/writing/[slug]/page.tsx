@@ -10,7 +10,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  if (!article) return { title: "Writing — Zikora Chinedu" };
+  if (!article) return { title: "Blogs — Zikora Chinedu" };
   return {
     title: `${article.metadata.title} — Zikora Chinedu`,
     description: article.metadata.description,
@@ -29,7 +29,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article className="max-w-[66ch]">
-      <FontSizeControl>
+      <FontSizeControl slug={slug}>
         <div className="prose dark:prose-invert max-w-none">
           <MDXContent />
         </div>

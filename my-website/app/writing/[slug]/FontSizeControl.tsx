@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ArticleViews } from "./ArticleViews";
 
 const STORAGE_KEY = "article-font-size";
 const DEFAULT_SIZE = 18;
@@ -10,10 +11,11 @@ const MAX_SIZE = 24;
 const STEP = 2;
 
 interface FontSizeControlProps {
+  slug: string;
   children: React.ReactNode;
 }
 
-export function FontSizeControl({ children }: FontSizeControlProps) {
+export function FontSizeControl({ slug, children }: FontSizeControlProps) {
   const [fontSize, setFontSize] = React.useState(DEFAULT_SIZE);
   const [mounted, setMounted] = React.useState(false);
 
@@ -36,14 +38,20 @@ export function FontSizeControl({ children }: FontSizeControlProps) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <Link
-          href="/writing"
-          className="text-[14.5px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
-        >
-          <span>←</span>
-          <span>notes</span>
-        </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-4">
+          <Link
+            href="/writing"
+            className="text-[14.5px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>←</span>
+            <span>blogs</span>
+          </Link>
+          <span className="text-border" aria-hidden="true">
+            ·
+          </span>
+          <ArticleViews slug={slug} />
+        </div>
 
         <div
           className="inline-flex items-center gap-2 text-[14px] text-muted-foreground"

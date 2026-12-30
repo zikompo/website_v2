@@ -36,6 +36,18 @@ export const currentlyReading: CurrentBook[] = [
     bookmarkColor: "#e86a2c",
     note: "Slowly working through Dostoevsky's psychological masterpiece on guilt, morality, and redemption.",
   },
+  {
+    title: "The Red and the Black",
+    author: "Stendhal",
+    url: "https://www.amazon.com/dp/0140447644",
+    imageUrl: "https://images.penguinrandomhouse.com/cover/9780140447644",
+    pages: 608,
+    spineBg: "#6e161b",
+    spineFg: "#f5efe6",
+    heightPx: 242,
+    bookmarkColor: "#18181b",
+    note: "Following Julien Sorel's ruthless climb through post-Napoleonic France—ambition, hypocrisy, and passion in Restoration society.",
+  },
 ];
 
 export const bookReviews: BookReview[] = [

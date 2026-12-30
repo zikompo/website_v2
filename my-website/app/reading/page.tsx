@@ -99,9 +99,9 @@ export default function ReadingPage() {
   const [shelfTab, setShelfTab] = useState<"reviewed" | "current">("reviewed");
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
             Library
           </h1>

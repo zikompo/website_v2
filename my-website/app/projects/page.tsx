@@ -21,23 +21,23 @@ export default function ProjectsPage() {
   );
 
   return (
-    <div className="space-y-12">
-      <header className="space-y-2">
+    <div className="space-y-7">
+      <header className="space-y-1.5">
         <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-tight text-foreground leading-tight">
           Projects
         </h1>
         <p className="text-[16.5px] text-muted-foreground leading-relaxed max-w-xl">
-          Tools, experiments, and hackathon builds. Play directly with the top
-          tiles or click any project for details.
+          Tools, experiments, and hackathon builds. Click any featured project
+          for a brief case study and full demo.
         </p>
       </header>
 
       {/* Featured 2x2 Visual Showcase */}
-      <section className="space-y-5">
+      <section className="space-y-3.5">
         <h2 className="text-[14.5px] font-medium text-muted-foreground">
           featured projects
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
           {featuredProjects.map((project, idx) => (
             <ProjectTile
               key={project.id}

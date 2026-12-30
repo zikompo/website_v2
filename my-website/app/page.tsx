@@ -1,5 +1,5 @@
-import ReadingPage from "@/app/reading/page";
+import ProjectsPage from "@/app/projects/page";
 
 export default function Home() {
-  return <ReadingPage />;
+  return <ProjectsPage />;
 }

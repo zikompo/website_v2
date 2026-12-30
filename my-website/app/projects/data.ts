@@ -15,9 +15,22 @@ import Trading from "@/app/components/icons/trading.jpeg";
 export type ProjectCategory = "web" | "ai-ml" | "systems" | "hardware";
 
 export interface ProjectMedia {
-  /** Path under /public/demos/, e.g. "/demos/sheettonotes.mp4" or "/demos/wordle.gif" */
+  /** Looping silent preview shown on the project card and initially in the modal */
   src: string;
+  /** Full-length demo video with controls/audio shown on demand in the modal */
+  fullSrc?: string;
+  /** Display duration for the full demo button, e.g. "0:30" */
+  fullDuration?: string;
+  /** Lightweight poster frame shown while the video loads */
+  poster?: string;
   type: "video" | "gif";
+}
+
+export interface ProjectCaseStudy {
+  /** Brief motivation / problem framing */
+  why: string;
+  /** Key engineering and architecture highlights */
+  highlights: string[];
 }
 
 export interface ProjectLink {
@@ -36,13 +49,12 @@ export interface ProjectItem {
   featured?: boolean;
   tagline: string;
   description: string;
-  imageUrl: StaticImageData;
-  /**
-   * Drop a .gif, .mp4, or .webm file into public/demos/ and set `demoMedia`
-   * to display a looping recording directly inside the card and detail modal.
-   */
+  imageUrl?: StaticImageData;
+  /** Looping preview + optional full-length demo recording */
   demoMedia?: ProjectMedia;
-  /** Built-in lightweight animated preview used when demoMedia is not yet supplied */
+  /** Brief case study displayed in the project detail modal */
+  caseStudy?: ProjectCaseStudy;
+  /** Built-in lightweight animated preview used when demoMedia is not supplied */
   livePreview?: "sheettonotes" | "wordle";
   technologies: string[];
   isHackathonWinner?: boolean;
@@ -58,10 +70,31 @@ export const projects: ProjectItem[] = [
     featured: true,
     tagline: "Falling-notes piano visualizer for MusicXML scores on iPad",
     description:
-      "A falling-notes piano visualizer for MusicXML scores, built for practicing on an iPad. Load a MuseScore export and watch the notes fall onto an on-screen keyboard with hand colours, fingering numbers, and sampled piano playback.",
+      "A falling-notes piano visualizer for MusicXML scores, built for practicing on an iPad. Load a MuseScore export and watch the notes fall onto an on-screen keyboard with hand colours, fingering numbers, sustain pedal support, and sampled piano playback.",
     imageUrl: SheetToNotes,
-    livePreview: "sheettonotes",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
+    demoMedia: {
+      src: "/demos/sheettonotes.mp4",
+      fullSrc: "/demos/sheettonotes-full.mp4",
+      fullDuration: "0:30",
+      poster: "/demos/sheettonotes-poster.jpg",
+      type: "video",
+    },
+    caseStudy: {
+      why: "I wanted a Synthesia-style falling-notes practice tool for my iPad that worked straight from MuseScore exports—without subscription paywalls or flaky sheet-music OCR.",
+      highlights: [
+        "Built a deterministic MusicXML (.mxl/.musicxml) parser that walks staves and voices, merges ties, extracts fingerings and sustain pedals, and maps beats to seconds across tempo changes.",
+        "Engineered a Web Audio lookahead scheduler clocked by AudioContext.currentTime driving sampled grand piano audio with pitch-preserving 0.5×–1.5× playback speed and damper-pedal sustain.",
+        "Rendered the falling-note lane and keyboard on a single DPR-scaled HTML5 canvas with hand colors, toggleable note/finger labels, live parsed-note inspection, and Supabase-backed song libraries and checkpoints.",
+      ],
+    },
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Web Audio",
+      "Supabase",
+    ],
     links: [
       {
         href: "https://sheettonotes.zikorachinedu.com",
@@ -76,17 +109,128 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    id: "leettrack",
+    title: "LeetTrack",
+    year: "2026",
+    category: "web",
+    featured: true,
+    tagline: "Offline-first Chrome extension & spaced-repetition tracker for LeetCode",
+    description:
+      "A Chrome MV3 extension and companion web app that automatically logs LeetCode and NeetCode attempts, schedules FSRS spaced-repetition reviews, tracks pattern mastery, and plans prep around upcoming interview dates.",
+    demoMedia: {
+      src: "/demos/leettrack.mp4",
+      fullSrc: "/demos/leettrack-full.mp4",
+      fullDuration: "0:43",
+      poster: "/demos/leettrack-poster.jpg",
+      type: "video",
+    },
+    caseStudy: {
+      why: "Tracking LeetCode prep in spreadsheets breaks down as soon as you're actually grinding. I built an offline-first extension and dashboard that capture submissions automatically and tell me what to review next.",
+      highlights: [
+        "Built a Chrome MV3 extension (WXT + React) with page-world interceptors for LeetCode and NeetCode that store attempts, code, and notes locally in IndexedDB, with optional two-way Supabase sync and auto-commits of Accepted solutions to GitHub.",
+        "Implemented FSRS spaced repetition, Blind 75 / NeetCode 150 pattern-mastery metrics (retention vs. cold-solve rate), and code diffs between attempts in shared pure-TypeScript core packages.",
+        "Added an interview-date planner with a day-by-day pace chart, reviews-only taper days before interviews, a Clue Journal, and a mock-interview log.",
+      ],
+    },
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Chrome MV3",
+      "WXT",
+      "Tailwind CSS",
+      "Supabase",
+      "IndexedDB",
+    ],
+    links: [
+      {
+        href: "https://leetcode.zikorachinedu.com",
+        label: "Website",
+        kind: "website",
+      },
+      {
+        href: "https://github.com/zikompo/leetcode_tracker",
+        label: "Source Code",
+        kind: "github",
+      },
+    ],
+  },
+  {
+    id: "interview-practice",
+    title: "Interview Practice",
+    year: "2026",
+    category: "systems",
+    featured: true,
+    tagline: "CoderPad-style multi-part interview runner backed by isolated microVMs",
+    description:
+      "A two-part technical interview practice platform for stdin-to-stdout Python problems across Systems and Algorithms tracks, running untrusted code inside ephemeral Vercel Sandbox microVMs with hidden edge-case and performance suites.",
+    demoMedia: {
+      src: "/demos/interview-practice.mp4",
+      fullSrc: "/demos/interview-practice-full.mp4",
+      fullDuration: "0:29",
+      poster: "/demos/interview-practice-poster.jpg",
+      type: "video",
+    },
+    caseStudy: {
+      why: "Real onsite coding rounds are multi-part stdin/stdout problems with hidden edge cases and strict time complexity limits—not single-function LeetCode snippets. I built a realistic practice workbench to train under interview conditions.",
+      highlights: [
+        "Executes user Python solutions inside throwaway Vercel Sandbox microVMs (1 vCPU, network blocked, ephemeral per run) rather than inside the web server process.",
+        "Keeps expected hidden-test outputs off the sandbox VM completely—the harness returns SHA-256 output hashes, with LeetCode-style Reveal and 'Use as testcase' for the first failing hidden case.",
+        "Includes original Part 1 → Part 2 problem tracks (Systems & Algorithms) with 100k-scale perf tests, custom testcases, a 90-minute timer, and browser-persisted solutions.",
+      ],
+    },
+    technologies: [
+      "Python",
+      "Vercel Sandbox",
+      "CodeMirror",
+      "WSGI",
+      "JavaScript",
+    ],
+    links: [
+      {
+        href: "https://interview.zikorachinedu.com",
+        label: "Website",
+        kind: "website",
+      },
+      {
+        href: "https://github.com/zikompo/lyft_practice",
+        label: "Source Code",
+        kind: "github",
+      },
+    ],
+  },
+  {
     id: "multiplayer-wordle",
-    title: "Multiplayer Wordle",
+    title: "Wordle Royale",
     year: "2026",
     category: "web",
     featured: true,
     tagline: "Head-to-head Wordle lobbies with live opponent grids",
     description:
-      "Multiplayer Wordle clone where up to seven players share a lobby code and race through the same puzzle. Live opponent grids show greens and yellows as they land, with optional timed rounds and a session leaderboard scored on guesses used.",
+      "Multiplayer Wordle clone where up to seven players share a lobby code and race through the same puzzle. Live opponent grids show greens and yellows as they land, with optional timed rounds, live spectating, and a session leaderboard scored on guesses used.",
     imageUrl: Wordle,
-    livePreview: "wordle",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express"],
+    demoMedia: {
+      src: "/demos/wordle.mp4",
+      fullSrc: "/demos/wordle-full.mp4",
+      fullDuration: "0:27",
+      poster: "/demos/wordle-poster.jpg",
+      type: "video",
+    },
+    caseStudy: {
+      why: "Daily Wordle is fun solo, so I built a real-time multiplayer version where friends can join a shared lobby code and race through the exact same word head-to-head.",
+      highlights: [
+        "Built an Express + Socket.IO backend handling real-time lobby lifecycles, server-authoritative guess validation, reconnection state, and optional countdown rounds for up to seven players.",
+        "Streams live color-coded opponent mini-grids as guesses land—without leaking letters—alongside post-solve spectating and a multi-round leaderboard scored by guesses used.",
+        "Shipped a responsive React 19 + Tailwind CSS v4 frontend deployed on Vercel (with the WebSocket server on Railway) featuring animated tile flips and end-of-round comparison grids.",
+      ],
+    },
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express",
+      "Socket.IO",
+    ],
     links: [
       {
         href: "https://wordle.zikorachinedu.com",
@@ -105,7 +249,6 @@ export const projects: ProjectItem[] = [
     title: "Quest",
     year: "2026",
     category: "ai-ml",
-    featured: true,
     tagline: "RPG for personal development backed by a 5-agent AI party",
     description:
       "An RPG that gamifies personal development by turning life goals into quests. Pick one of six classes, earn XP across six core stats, and get guidance from an AI party of five specialized agents that surface opportunities, financial advice, and tool recommendations.",
@@ -151,7 +294,6 @@ export const projects: ProjectItem[] = [
     year: "2025",
     metaLabel: "Winner · 2025",
     category: "ai-ml",
-    featured: true,
     tagline: "AI mental wellness companion with therapeutic mini-games",
     description:
       "Lumen is a mental wellness companion app that analyzes user emotions and provides therapeutic mini-games for personalized emotional support and trend tracking.",
