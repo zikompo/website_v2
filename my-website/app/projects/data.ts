@@ -192,7 +192,7 @@ export const projects: ProjectItem[] = [
         kind: "website",
       },
       {
-        href: "https://github.com/zikompo/lyft_practice",
+        href: "https://github.com/zikompo/interview-practice",
         label: "Source Code",
         kind: "github",
       },
