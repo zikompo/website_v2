@@ -20,6 +20,7 @@ const ArticleRow = ({ article }: { article: ArticleMetadata }) => {
     <article className="py-5">
       <Link
         href={`/writing/${article.slug}`}
+        prefetch={true}
         className="group block rounded-md px-2.5 py-2 -mx-2.5 -my-2 hover:bg-muted/60 transition-colors"
       >
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">

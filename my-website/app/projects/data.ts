@@ -1,23 +1,9 @@
-import { StaticImageData } from "next/image";
-import SheetToNotes from "@/app/components/icons/sheettonotes.png";
-import Wordle from "@/app/components/icons/wordle.png";
-import Quest from "@/app/components/icons/quest.png";
-import Lumen from "@/app/components/icons/lumen.png";
-import Pothole from "@/app/components/icons/pothole.jpg";
-import Heritrace from "@/app/components/icons/Heritrace.png";
-import Salary from "@/app/components/icons/salary.png";
-import Loan from "@/app/components/icons/loan.png";
-import LocateAble from "@/app/components/icons/locateable.jpg";
-import Sokoban from "@/app/components/icons/sokoban.png";
-import Paint from "@/app/components/icons/paint.png";
-import Trading from "@/app/components/icons/trading.jpeg";
-
 export type ProjectCategory = "web" | "ai-ml" | "systems" | "hardware";
 
 export interface ProjectMedia {
-  /** Looping silent preview shown on the project card and initially in the modal */
+  /** Looping silent preview shown on the project card and initially on the case study page */
   src: string;
-  /** Full-length demo video with controls/audio shown on demand in the modal */
+  /** Full-length demo video with controls/audio shown on demand */
   fullSrc?: string;
   /** Display duration for the full demo button, e.g. "0:30" */
   fullDuration?: string;
@@ -49,13 +35,10 @@ export interface ProjectItem {
   featured?: boolean;
   tagline: string;
   description: string;
-  imageUrl?: StaticImageData;
   /** Looping preview + optional full-length demo recording */
   demoMedia?: ProjectMedia;
-  /** Brief case study displayed in the project detail modal */
+  /** Brief case study displayed on /projects/[id] */
   caseStudy?: ProjectCaseStudy;
-  /** Built-in lightweight animated preview used when demoMedia is not supplied */
-  livePreview?: "sheettonotes" | "wordle";
   technologies: string[];
   isHackathonWinner?: boolean;
   links: ProjectLink[];
@@ -71,7 +54,6 @@ export const projects: ProjectItem[] = [
     tagline: "Falling-notes piano visualizer for MusicXML scores on iPad",
     description:
       "A falling-notes piano visualizer for MusicXML scores, built for practicing on an iPad. Load a MuseScore export and watch the notes fall onto an on-screen keyboard with hand colours, fingering numbers, sustain pedal support, and sampled piano playback.",
-    imageUrl: SheetToNotes,
     demoMedia: {
       src: "/demos/sheettonotes.mp4",
       fullSrc: "/demos/sheettonotes-full.mp4",
@@ -207,7 +189,6 @@ export const projects: ProjectItem[] = [
     tagline: "Head-to-head Wordle lobbies with live opponent grids",
     description:
       "Multiplayer Wordle clone where up to seven players share a lobby code and race through the same puzzle. Live opponent grids show greens and yellows as they land, with optional timed rounds, live spectating, and a session leaderboard scored on guesses used.",
-    imageUrl: Wordle,
     demoMedia: {
       src: "/demos/wordle.mp4",
       fullSrc: "/demos/wordle-full.mp4",
@@ -252,7 +233,6 @@ export const projects: ProjectItem[] = [
     tagline: "RPG for personal development backed by a 5-agent AI party",
     description:
       "An RPG that gamifies personal development by turning life goals into quests. Pick one of six classes, earn XP across six core stats, and get guidance from an AI party of five specialized agents that surface opportunities, financial advice, and tool recommendations.",
-    imageUrl: Quest,
     technologies: [
       "Next.js",
       "TypeScript",
@@ -297,7 +277,6 @@ export const projects: ProjectItem[] = [
     tagline: "AI mental wellness companion with therapeutic mini-games",
     description:
       "Lumen is a mental wellness companion app that analyzes user emotions and provides therapeutic mini-games for personalized emotional support and trend tracking.",
-    imageUrl: Lumen,
     technologies: [
       "React",
       "Vite",
@@ -325,7 +304,6 @@ export const projects: ProjectItem[] = [
     tagline: "Sub-surface sensor unit predicting road pothole formation",
     description:
       "Hardware creation designed to sit underground beneath high-traffic roads and assess the likelihood of a pothole forming by continuously gathering environmental and structural sensor data.",
-    imageUrl: Pothole,
     technologies: ["Arduino", "C++", "Sensors"],
     isHackathonWinner: true,
     links: [
@@ -349,7 +327,6 @@ export const projects: ProjectItem[] = [
     tagline: "Explore cultural and geographic roots behind your name",
     description:
       "A web application that traces where you're from based on your name, combining etymology, regional history, and interactive visualization.",
-    imageUrl: Heritrace,
     technologies: [
       "Next.js",
       "React",
@@ -384,7 +361,6 @@ export const projects: ProjectItem[] = [
     tagline: "Accessibility ratings and reviews layered over Google Maps",
     description:
       "LocateAble fosters inclusivity by allowing users to post reviews, rate, and search for locations on Google Maps based on accessibility across a wide range of perspectives.",
-    imageUrl: LocateAble,
     technologies: [
       "React",
       "PostgreSQL",
@@ -410,7 +386,6 @@ export const projects: ProjectItem[] = [
     tagline: "Stock trading sandbox with a custom ML prediction engine",
     description:
       "A stock trading simulator with an ML prediction engine enabling users to test custom models against real-time market data.",
-    imageUrl: Trading,
     technologies: [
       "Python",
       "Pandas",
@@ -437,7 +412,6 @@ export const projects: ProjectItem[] = [
     tagline: "Classic Sokoban puzzle game written in RISC-V 32 Assembly",
     description:
       "A complete, playable implementation of the classic Sokoban puzzle game written from scratch in RISC-V 32 Assembly.",
-    imageUrl: Sokoban,
     technologies: ["Assembly", "RISC-V 32"],
     links: [
       {
@@ -455,7 +429,6 @@ export const projects: ProjectItem[] = [
     tagline: "Desktop vector & raster drawing app built in JavaFX",
     description:
       "A desktop paint application built with Java and JavaFX supporting custom brushes, geometric primitives, undo/redo history, and canvas export.",
-    imageUrl: Paint,
     technologies: ["Java", "JavaFX"],
     links: [
       {
@@ -473,7 +446,6 @@ export const projects: ProjectItem[] = [
     tagline: "Regression pipeline estimating compensation from career signals",
     description:
       "A machine learning pipeline for predicting salaries based on highest level of educational attainment, job title, demographic features, and years of experience.",
-    imageUrl: Salary,
     technologies: [
       "Python",
       "Pandas",
@@ -498,7 +470,6 @@ export const projects: ProjectItem[] = [
     tagline: "Classification model forecasting loan default probability",
     description:
       "A supervised classification model predicting the likelihood that an applicant will default on a loan using numerical and categorical financial features.",
-    imageUrl: Loan,
     technologies: [
       "Python",
       "Pandas",

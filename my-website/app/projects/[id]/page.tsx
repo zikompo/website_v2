@@ -46,6 +46,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
+          prefetch={true}
           className="inline-flex items-center gap-1.5 text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -151,6 +152,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       >
         <Link
           href={`/projects/${prevProject.id}`}
+          prefetch={true}
           className="group inline-flex items-center gap-2 text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -159,6 +161,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
         <Link
           href={`/projects/${nextProject.id}`}
+          prefetch={true}
           className="group inline-flex items-center gap-2 text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
         >
           <span>{nextProject.title}</span>

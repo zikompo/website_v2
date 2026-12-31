@@ -182,6 +182,7 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
                         <li key={item.href}>
                           <Link
                             href={item.href}
+                            prefetch={true}
                             onClick={() => {
                               playUiTick("switch");
                               setMobileMenuOpen(false);
@@ -276,6 +277,7 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
                     <li key={item.num}>
                       <Link
                         href={item.href}
+                        prefetch={true}
                         onClick={() => playUiTick("switch")}
                         className={cn(
                           "group w-full py-3.5 flex items-baseline justify-between gap-4 text-left transition-colors",

@@ -22,6 +22,28 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_LAST_COMMIT_DATE: getLastCommitDate(),
   },
+  async headers() {
+    return [
+      {
+        source: '/demos/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/fonts/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       {

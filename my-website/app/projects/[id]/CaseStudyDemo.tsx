@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import { playUiTick } from "@/lib/sound";
 import type { ProjectItem } from "@/app/projects/data";
@@ -11,9 +11,23 @@ interface CaseStudyDemoProps {
 
 export const CaseStudyDemo: React.FC<CaseStudyDemoProps> = ({ project }) => {
   const [showFullVideo, setShowFullVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const demo = project.demoMedia;
-  const poster = demo?.poster ?? project.imageUrl?.src;
+  const poster = demo?.poster;
   const hasFullVideo = Boolean(demo?.fullSrc);
+  const activeSrc =
+    showFullVideo && demo?.fullSrc ? demo.fullSrc : (demo?.src ?? null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    return () => {
+      if (!el) return;
+      // Release any active video range stream immediately when leaving the page
+      el.pause();
+      el.removeAttribute("src");
+      el.load();
+    };
+  }, [activeSrc]);
 
   if (!demo || demo.type !== "video") return null;
 
@@ -22,16 +36,19 @@ export const CaseStudyDemo: React.FC<CaseStudyDemoProps> = ({ project }) => {
       <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#090b0f] ring-1 ring-inset ring-black/[0.08] dark:ring-white/[0.1] shadow-sm">
         {showFullVideo && demo.fullSrc ? (
           <video
+            ref={videoRef}
             key={demo.fullSrc}
             src={demo.fullSrc}
             poster={poster}
             autoPlay
             controls
             playsInline
+            preload="metadata"
             className="h-full w-full object-contain"
           />
         ) : (
           <video
+            ref={videoRef}
             key={demo.src}
             src={demo.src}
             poster={poster}
@@ -39,6 +56,7 @@ export const CaseStudyDemo: React.FC<CaseStudyDemoProps> = ({ project }) => {
             loop
             muted
             playsInline
+            preload="metadata"
             className="h-full w-full object-cover"
           />
         )}
