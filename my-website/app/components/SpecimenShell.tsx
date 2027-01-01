@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
 import BorderPassLogo from "@/app/components/icons/BorderPassNew.png";
@@ -20,6 +19,7 @@ interface SpecimenNavItem {
   href: string;
   specimenTag: string;
   match: (pathname: string) => boolean;
+  mobileMatch: (pathname: string) => boolean;
 }
 
 const SPECIMENS: SpecimenNavItem[] = [
@@ -27,9 +27,10 @@ const SPECIMENS: SpecimenNavItem[] = [
     num: "01",
     label: "projects",
     subtitle: "case studies & demos",
-    href: "/",
+    href: "/projects",
     specimenTag: "01 / 04 · PROJECTS",
     match: (p) => p === "/" || p === "/projects" || p.startsWith("/projects/"),
+    mobileMatch: (p) => p === "/projects" || p.startsWith("/projects/"),
   },
   {
     num: "02",
@@ -38,6 +39,7 @@ const SPECIMENS: SpecimenNavItem[] = [
     href: "/experiences",
     specimenTag: "02 / 04 · EXPERIENCE",
     match: (p) => p === "/experiences" || p.startsWith("/experiences/"),
+    mobileMatch: (p) => p === "/experiences" || p.startsWith("/experiences/"),
   },
   {
     num: "03",
@@ -46,6 +48,7 @@ const SPECIMENS: SpecimenNavItem[] = [
     href: "/writing",
     specimenTag: "03 / 04 · BLOGS",
     match: (p) => p === "/writing" || p.startsWith("/writing/"),
+    mobileMatch: (p) => p === "/writing" || p.startsWith("/writing/"),
   },
   {
     num: "04",
@@ -54,6 +57,7 @@ const SPECIMENS: SpecimenNavItem[] = [
     href: "/reading",
     specimenTag: "04 / 04 · LIBRARY",
     match: (p) => p === "/reading" || p.startsWith("/reading/"),
+    mobileMatch: (p) => p === "/reading" || p.startsWith("/reading/"),
   },
 ];
 
@@ -63,8 +67,13 @@ const SOCIALS = [
   { href: "https://linkedin.com/in/zikorachinedu", label: "linkedin" },
 ] as const;
 
-const BioBlock: React.FC = () => (
-  <div className="space-y-3.5 text-[15.5px] leading-[1.68] text-muted-foreground">
+const BioBlock: React.FC<{ className?: string }> = ({ className }) => (
+  <div
+    className={cn(
+      "space-y-3.5 text-[15.5px] leading-[1.68] text-muted-foreground",
+      className,
+    )}
+  >
     <p>
       I&apos;m a Computer Science student at the{" "}
       <a
@@ -112,7 +121,7 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isHome = pathname === "/";
 
   const activeIdx = Math.max(
     0,
@@ -127,17 +136,14 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* MOBILE HEADER + HAMBURGER DRAWER (< lg) */}
+    <div className="min-h-dvh flex flex-col bg-background text-foreground">
+      {/* MOBILE HEADER + HORIZONTAL NAV ROW (< lg) */}
       <header className="lg:hidden sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border/80">
-        <div className="px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div className="px-5 sm:px-8 pt-3.5 pb-2 flex items-center justify-between gap-4">
           <Link
             href="/"
-            onClick={() => {
-              playUiTick("soft");
-              setMobileMenuOpen(false);
-            }}
-            className="text-[18px] font-semibold tracking-tight text-foreground"
+            onClick={() => playUiTick("soft")}
+            className="text-[18px] font-semibold tracking-tight text-foreground hover:opacity-75 transition-opacity"
           >
             Zikora Chinedu
           </Link>
@@ -145,109 +151,52 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
           <div className="flex items-center gap-3.5">
             <SoundToggle />
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => {
-                playUiTick("soft");
-                setMobileMenuOpen((open) => !open);
-              }}
-              aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className="p-1.5 -mr-1.5 rounded-md text-foreground hover:bg-muted transition-colors cursor-pointer"
-            >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </button>
           </div>
         </div>
 
-        <AnimatePresence initial={false}>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="overflow-hidden border-t border-border/80 bg-background"
-            >
-              <div className="px-5 sm:px-8 py-6 space-y-6 max-h-[calc(100vh-60px)] overflow-y-auto">
-                <nav aria-label="Mobile navigation">
-                  <ul className="divide-y divide-border/70 border-y border-border/70">
-                    {SPECIMENS.map((item) => {
-                      const isActive = item.match(pathname);
-                      return (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            prefetch={true}
-                            onClick={() => {
-                              playUiTick("switch");
-                              setMobileMenuOpen(false);
-                            }}
-                            className={cn(
-                              "flex items-baseline justify-between py-3 transition-colors",
-                              isActive
-                                ? "text-foreground font-semibold"
-                                : "text-muted-foreground hover:text-foreground",
-                            )}
-                          >
-                            <span className="text-[17px]">{item.label}</span>
-                            <span className="text-[13.5px] text-muted-foreground/80">
-                              {item.subtitle}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                    <li>
-                      <a
-                        href="/Zikora_Chinedu_resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => {
-                          playUiTick("soft");
-                          setMobileMenuOpen(false);
-                        }}
-                        className="flex items-baseline justify-between py-3 text-[17px] text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <span>resume</span>
-                        <span className="text-[14px] opacity-60">↗</span>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-
-                <BioBlock />
-
-                <div className="pt-2 flex items-center gap-5 text-[15px] border-t border-border/70">
-                  {SOCIALS.map((s) => (
-                    <a
-                      key={s.href}
-                      href={s.href}
-                      target={
-                        s.href.startsWith("mailto:") ? undefined : "_blank"
-                      }
-                      rel={
-                        s.href.startsWith("mailto:")
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
-                      className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <nav
+          aria-label="Mobile navigation"
+          className="px-5 sm:px-8 overflow-x-auto no-scrollbar"
+        >
+          <ul className="flex items-center gap-x-3.5 min-[400px]:gap-x-5 sm:gap-x-6 whitespace-nowrap">
+            {SPECIMENS.map((item) => {
+              const isActive = item.mobileMatch(pathname);
+              return (
+                <li key={item.href} className="shrink-0">
+                  <Link
+                    href={item.href}
+                    prefetch={true}
+                    onClick={() => playUiTick("switch")}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "relative inline-flex items-center py-2.5 text-[14px] min-[400px]:text-[14.5px] transition-colors",
+                      isActive
+                        ? "text-foreground font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="shrink-0">
+              <a
+                href="/Zikora_Chinedu_resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playUiTick("soft")}
+                className="inline-flex items-center gap-1 py-2.5 text-[14px] min-[400px]:text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <span>resume</span>
+                <span className="text-[12px] opacity-60">↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </header>
 
-      <div className="min-h-screen mx-auto max-w-[1480px] flex flex-col lg:flex-row">
+      <div className="flex-1 w-full mx-auto max-w-[1480px] flex flex-col lg:flex-row">
         {/* PERMANENT DESKTOP LEFT SIDEBAR */}
         <aside className="hidden lg:flex lg:flex-col lg:justify-between w-[385px] xl:w-[415px] shrink-0 sticky top-0 h-screen px-10 py-8 border-r border-border/80 overflow-y-auto">
           <div className="space-y-6">
@@ -396,27 +345,64 @@ export const SpecimenShell: React.FC<{ children: React.ReactNode }> = ({
 
           {/* Static top-anchored content container */}
           <main className="flex-1 w-full max-w-[940px] lg:pt-6 pb-10">
-            {children}
+            {isHome ? (
+              <>
+                {/* Mobile Hero on / — visitors click a nav item above to enter a section */}
+                <section
+                  aria-label="About Zikora Chinedu"
+                  className="lg:hidden pt-6 sm:pt-10 max-w-xl space-y-7"
+                >
+                  <BioBlock className="space-y-4 text-[16.5px] sm:text-[17px] leading-[1.72]" />
+
+                  <div className="pt-5 border-t border-border/70 flex items-center gap-5 text-[15px]">
+                    {SOCIALS.map((s) => (
+                      <a
+                        key={s.href}
+                        href={s.href}
+                        target={
+                          s.href.startsWith("mailto:") ? undefined : "_blank"
+                        }
+                        rel={
+                          s.href.startsWith("mailto:")
+                            ? undefined
+                            : "noopener noreferrer"
+                        }
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Desktop / continues showing ProjectsPage */}
+                <div className="hidden lg:block">{children}</div>
+              </>
+            ) : (
+              children
+            )}
           </main>
 
-          {/* Compact mobile footer */}
-          <footer className="lg:hidden border-t border-border/70 pt-5 pb-4 flex items-center gap-5 text-[14.5px]">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
-                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={
-                  s.href.startsWith("mailto:")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {s.label}
-              </a>
-            ))}
-          </footer>
+          {/* Compact mobile footer on subpages */}
+          {!isHome && (
+            <footer className="lg:hidden border-t border-border/70 pt-5 pb-4 flex items-center gap-5 text-[14.5px]">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={
+                    s.href.startsWith("mailto:")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </footer>
+          )}
         </div>
       </div>
     </div>
