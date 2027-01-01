@@ -94,11 +94,13 @@ interface ProjectTileProps {
   project: ProjectItem;
   onSelect: (project: ProjectItem) => void;
   priority?: boolean;
+  className?: string;
 }
 
 export const ProjectTile: React.FC<ProjectTileProps> = ({
   project,
   onSelect,
+  className,
 }) => {
   const captionMeta = project.metaLabel ?? project.year;
 
@@ -138,7 +140,10 @@ export const ProjectTile: React.FC<ProjectTileProps> = ({
         href={`/projects/${project.id}`}
         prefetch={true}
         onClick={() => playUiTick("click")}
-        className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl cursor-pointer"
+        className={cn(
+          "group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl cursor-pointer",
+          className,
+        )}
       >
         {tileContent}
       </Link>
@@ -152,7 +157,10 @@ export const ProjectTile: React.FC<ProjectTileProps> = ({
         playUiTick("click");
         onSelect(project);
       }}
-      className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl cursor-pointer"
+      className={cn(
+        "group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl cursor-pointer",
+        className,
+      )}
     >
       {tileContent}
     </button>

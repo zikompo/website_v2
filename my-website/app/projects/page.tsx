@@ -32,20 +32,28 @@ export default function ProjectsPage() {
         </p>
       </header>
 
-      {/* Featured 2x2 Visual Showcase */}
+      {/* Featured Visual Showcase */}
       <section className="space-y-3.5">
         <h2 className="text-[14.5px] font-medium text-muted-foreground">
           featured projects
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
-          {featuredProjects.map((project, idx) => (
-            <ProjectTile
-              key={project.id}
-              project={project}
-              onSelect={setSelectedProject}
-              priority={idx < 4}
-            />
-          ))}
+          {featuredProjects.map((project, idx) => {
+            const isLoneRow =
+              featuredProjects.length % 2 === 1 &&
+              idx === featuredProjects.length - 1;
+            return (
+              <ProjectTile
+                key={project.id}
+                project={project}
+                onSelect={setSelectedProject}
+                priority={idx < 4}
+                className={
+                  isLoneRow ? "sm:col-span-2 sm:mx-auto sm:w-[66%]" : undefined
+                }
+              />
+            );
+          })}
         </div>
       </section>
 

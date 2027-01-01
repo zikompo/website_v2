@@ -181,6 +181,42 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    id: "google-health-api",
+    title: "Health Ledger",
+    year: "2027",
+    category: "systems",
+    featured: true,
+    tagline: "Private Fitbit Air dashboard, Google Health v4 sync engine & MCP server",
+    description:
+      "A private single-user personal biometrics platform pulling Fitbit Air data from the Google Health API v4 into PostgreSQL 16, pairing an editorial React dashboard and BYOK tool-calling fitness chat with a read-only REST API and remote MCP server.",
+    demoMedia: {
+      src: "/demos/google-health-api.mp4",
+      fullSrc: "/demos/google-health-api-full.mp4",
+      fullDuration: "0:30",
+      poster: "/demos/google-health-api-poster.jpg",
+      type: "video",
+    },
+    caseStudy: {
+      why: "After the legacy Fitbit API shut down, I wanted my own durable health ledger, a clean dashboard to explore sleep and recovery trends without clutter, and a secure way for AI assistants to query my history—without handing broad OAuth access to third-party apps.",
+      highlights: [
+        "Built a durable PostgreSQL 16 sync engine covering 14 Google Health API v4 data types with leased jobs, window-replacement reconciliation, Tink ECDSA P-256 webhook verification, and explicit null-vs-zero coverage so unworn days never distort averages.",
+        "Shipped a React 19 + Recharts PWA dashboard with civil-date daily summaries, wake-date sleep stage breakdowns, multi-metric trends that render missing days as genuine gaps, searchable workout details, and source-separated Google vs. local weight logs.",
+        "Added a BYOK streaming fitness chat backed by read-only SQL tools and daily budget guardrails alongside a stateless Streamable HTTP MCP server (/mcp), hardened with AES-256-GCM token encryption (AAD + key rotation), Argon2id sessions, and revocable 256-bit Bearer tokens.",
+      ],
+    },
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express 5",
+      "PostgreSQL",
+      "Recharts",
+      "Google Health API v4",
+      "MCP",
+    ],
+    links: [],
+  },
+  {
     id: "multiplayer-wordle",
     title: "Wordle Royale",
     year: "2026",
