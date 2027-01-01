@@ -45,7 +45,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       {/* Top breadcrumb */}
       <div className="flex items-center justify-between gap-4">
         <Link
-          href="/"
+          href="/projects"
           prefetch={true}
           className="inline-flex items-center gap-1.5 text-[14.5px] text-muted-foreground hover:text-foreground transition-colors"
         >
